@@ -40,12 +40,12 @@
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank" || a.hasAttribute("download") || fx === 0) return;
     var u = new URL(a.href, location.href);
     if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search) || a.getAttribute("href").charAt(0) === "#") return;
-    e.preventDefault();
+    // la navigazione resta quella normale del link (niente ritardi: certi browser interni, come quello delle app
+    // su iPhone, bloccano i cambi di pagina fatti dallo script); il velo copre solo il caricamento
     if (leaving) return; leaving = true;
     try { sessionStorage.setItem(KN, JSON.stringify({ t: Date.now() })); } catch (err) { }
     var v = veil(); document.body.appendChild(v);
     requestAnimationFrame(function () { v.classList.add("on"); });
-    setTimeout(function () { location.href = u.href; }, 150);
     setTimeout(function () { leaving = false; v.remove(); }, 6000);   // navigazione annullata: torna com'era
   });
   addEventListener("pageshow", function (e) { if (e.persisted) { var v = document.getElementById("navq"); if (v) v.remove(); leaving = false; } });

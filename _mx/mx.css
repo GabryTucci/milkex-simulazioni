@@ -1,0 +1,77 @@
+/* MILKeX — strato comune del sito delle simulazioni: font, transizioni tra le pagine, tema, cursore degli effetti.
+   Lo usano la pagina iniziale e ogni simulazione (copiato in _mx/ dal programma). */
+@font-face{font-family:"Geist";src:url("Geist.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("GeistMono.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Latin Modern";src:url("LM-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Latin Modern";src:url("LM-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+/* sfondo vivo (milk-bg.js) */
+.milkbg{position:fixed!important;top:0;bottom:0;right:0;height:100%;z-index:0!important;pointer-events:none}
+
+/* ---------- comandi: tema ed effetti ---------- */
+.mxctl{display:flex;gap:8px;align-items:center;flex:none;position:relative}
+.mxbtn{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--mx-line2);background:var(--mx-panel);color:var(--mx-ink2);
+  display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s,border-color .15s,color .15s;font:inherit}
+.mxbtn:hover{color:var(--mx-purple);border-color:var(--mx-purple)}
+.mxbtn:active{transform:scale(.96)}
+.mxbtn svg{width:18px;height:18px}
+.mxbtn[aria-expanded="true"]{color:var(--mx-purple);border-color:var(--mx-purple);background:var(--mx-purple-soft)}
+.mxpop{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(300px,calc(100vw - 32px));padding:14px 16px 12px;border-radius:16px;
+  background:var(--mx-panel);border:1px solid var(--mx-line);box-shadow:0 2px 6px rgba(29,23,38,.08),0 18px 40px -12px rgba(29,23,38,.25);
+  color:var(--mx-ink);font:14px/1.45 "Geist",system-ui,sans-serif;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s}
+.mxpop.on{opacity:1;transform:none;pointer-events:auto}
+.mxpop .fxtop{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.mxpop .fxtop span{font-weight:500}
+.mxpop .fxtop b{margin-left:auto;font-family:"Geist Mono",ui-monospace,monospace;font-weight:400;font-size:12.5px;color:var(--mx-accent)}
+.mxpop p{margin:2px 0 6px;color:var(--mx-muted);font-size:13px}
+.mxpop input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:10px 0 6px;border-radius:999px;border:0;padding:0;cursor:pointer;min-height:0;
+  background:linear-gradient(90deg,var(--mx-purple) var(--p,100%),var(--mx-line2) var(--p,100%))}
+.mxpop input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--mx-panel);border:2px solid var(--mx-accent);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mxpop input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--mx-panel);border:2px solid var(--mx-accent)}
+.mxpop .fxends{display:flex;justify-content:space-between;font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;color:var(--mx-muted)}
+.mxpop .fxl{display:flex;gap:8px;font-size:12.5px;color:var(--mx-muted);padding:2px 0}
+.mxpop .fxl b{font-weight:500;min-width:76px;color:var(--mx-ink2)}
+.mxpop .fxl.on b{color:var(--mx-purple)}.mxpop .fxl.on{color:var(--mx-ink2)}
+.mxpop .fxls{margin-top:8px;padding-top:8px;border-top:1px solid var(--mx-line)}
+@media (pointer:coarse){.mxbtn{width:44px;height:44px}.mxpop input[type=range]{height:8px}.mxpop input[type=range]::-webkit-slider-thumb{width:26px;height:26px}}
+
+/* ---------- passaggio tra le pagine: atomo (chiaro) o sistema solare (scuro), come in MILKeX ---------- */
+#navq{position:fixed;inset:0;z-index:6000;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .14s ease;
+  background:radial-gradient(ellipse 60% 45% at 80% 0%,rgba(122,79,208,.07),transparent 70%),#f6f1e8;
+  background-image:linear-gradient(rgba(29,23,38,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,23,38,.05) 1px,transparent 1px);background-size:24px 24px}
+:root[data-theme="dark"] #navq{background:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1.4px 1.4px at 40% 75%,#d9ccff99,transparent),radial-gradient(1px 1px at 85% 65%,#fff5,transparent),radial-gradient(ellipse 60% 40% at 70% 0%,rgba(122,79,208,.18),transparent 70%),#100c1b}
+#navq.on{opacity:1}#navq.now{transition:none}
+#navq.out{opacity:0;transition:opacity .24s ease}
+#navq .nq{position:relative;width:64px;height:64px}
+#navq .nq .orb{position:absolute;left:50%;top:50%;width:0;height:0}
+#navq .nq .orb::before{content:"";position:absolute;left:-32px;top:-12.2px;width:64px;height:24.4px;border:1.5px solid rgba(122,79,208,.45);border-radius:50%;box-sizing:border-box}
+#navq .nq .orb.b::before{border-color:rgba(240,136,74,.5)}
+#navq .nq .orb.a{transform:rotate(30deg)}#navq .nq .orb.b{transform:rotate(-30deg)}
+#navq .nq .orb span{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#7b4fd6;will-change:transform;animation:nqOrb .8s linear infinite}
+#navq .nq .orb.b span{background:#f0884a;animation-delay:-.4s}
+#navq .nq b{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#1d1726}
+@keyframes nqOrb{0.00%{transform:translate(32.00px,0.00px)}6.25%{transform:translate(29.56px,4.67px)}12.50%{transform:translate(22.63px,8.63px)}18.75%{transform:translate(12.25px,11.27px)}25.00%{transform:translate(0.00px,12.20px)}31.25%{transform:translate(-12.25px,11.27px)}37.50%{transform:translate(-22.63px,8.63px)}43.75%{transform:translate(-29.56px,4.67px)}50.00%{transform:translate(-32.00px,0.00px)}56.25%{transform:translate(-29.56px,-4.67px)}62.50%{transform:translate(-22.63px,-8.63px)}68.75%{transform:translate(-12.25px,-11.27px)}75.00%{transform:translate(-0.00px,-12.20px)}81.25%{transform:translate(12.25px,-11.27px)}87.50%{transform:translate(22.63px,-8.63px)}93.75%{transform:translate(29.56px,-4.67px)}100.00%{transform:translate(32.00px,-0.00px)}}
+#navq .ss{display:none;position:relative;width:96px;height:96px}
+:root[data-theme="dark"] #navq .nq{display:none}:root[data-theme="dark"] #navq .ss{display:block}
+#navq .ss .sun{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff8e6,#ffb889 60%,#f0884a);box-shadow:0 0 18px 5px rgba(255,184,137,.55)}
+#navq .ss .o{position:absolute;left:50%;top:50%;border:1px solid rgba(239,234,248,.12);border-radius:50%;will-change:transform;animation:ssRot linear infinite}
+#navq .ss .o i{position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%}
+#navq .ss .o1{width:36px;height:36px;margin:-18px;animation-duration:.9s}#navq .ss .o1 i{background:#c4a8ff;width:5px;height:5px;margin-left:-2.5px;top:-2.5px}
+#navq .ss .o2{width:62px;height:62px;margin:-31px;animation-duration:1.5s}#navq .ss .o2 i{background:#bcd4ff;box-shadow:0 0 6px #bcd4ff}
+#navq .ss .o3{width:92px;height:92px;margin:-46px;animation-duration:2.4s}#navq .ss .o3 i{background:#f2914f;width:8px;height:8px;margin-left:-4px;top:-4px;box-shadow:0 0 0 2.5px rgba(242,145,79,.25)}
+@keyframes ssRot{to{transform:rotate(360deg)}}
+html.mx-in body{animation:mxPageIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mxPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* cambio tema: dissolvenza breve (View Transitions, dove c'è) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+
+/* effetti spenti: tutto fermo */
+html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
+html.noanim #navq{display:none!important}
+@media (prefers-reduced-motion:reduce){#navq *,html.mx-in body{animation:none!important}}
+
+/* colori dei comandi (uguali in tutte le pagine) */
+:root{--mx-panel:#fffcf6;--mx-ink:#1d1726;--mx-ink2:#4a4357;--mx-muted:#7a7385;--mx-line:rgba(29,23,38,.09);--mx-line2:rgba(29,23,38,.16);
+  --mx-accent:#db6a2c;--mx-purple:#7a4fd0;--mx-purple-soft:#f3eefd}
+:root[data-theme="dark"]{--mx-panel:#1a1529;--mx-ink:#efeaf8;--mx-ink2:#c9c0dc;--mx-muted:#9a90b2;--mx-line:rgba(239,234,248,.08);--mx-line2:rgba(239,234,248,.15);
+  --mx-accent:#f2914f;--mx-purple:#a184ec;--mx-purple-soft:rgba(161,132,236,.14)}

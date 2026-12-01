@@ -82,6 +82,11 @@ html{scroll-behavior:smooth}
 .mrow{display:flex;flex-wrap:wrap;gap:6px}
 .mrow button{min-width:44px}
 </style>
+
+
+
+
+<!--mx-skin--><link rel="stylesheet" href="../_mx/mx.css"><link rel="stylesheet" href="../_mx/skin.css"><script src="../_mx/mx.js"></script><!--/mx-skin-->
 </head>
 <body>
 <main>
@@ -243,5 +248,10 @@ let last = performance.now();
 function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; if (auto) yaw += dt * .35; tt += dt * 1.4; drawY(); drawV(); requestAnimationFrame(frame); }
 renderM(); refresh(); requestAnimationFrame(frame);
 </script>
+
+
+
+
+<!--mx-skin--><script src="../_mx/milk-bg.js"></script><!--/mx-skin-->
 </body>
 </html>

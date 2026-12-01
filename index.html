@@ -122,7 +122,7 @@ a.proj:active{transform:scale(.99)}
 .proj .ph{display:flex;align-items:center;gap:14px;min-width:0}
 .proj .lt{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-family:var(--font-tex);font-size:26px;color:var(--accent)}
 .proj .pn{min-width:0;flex:1}
-.proj .pn b{display:block;font-weight:500;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.proj .pn b{display:block;font-weight:500;font-size:17px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .proj .pn span{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
 .proj .chs{display:flex;flex-wrap:wrap;gap:6px}
 .proj .chs span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--purple-soft);color:var(--ink2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -177,13 +177,12 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const $ = id => document.getElementById(id);
 
 // ---- progetti (tutti quelli di MILKeX, anche senza simulazioni) e loro simulazioni
-const PROJECTS = [{"name": "Quantum", "title": "Meccanica Quantistica"}];
+const PROJECTS = [{"id": "2f41286a9e5d4a2090f1217faf7805a6", "name": "Guida esercizi compitino Quantum"}, {"id": "533d19da59b941c29984323ab5f785df", "name": "Struttura della Materia"}, {"id": "6b288e43d00d453ea64eaad732ba703a", "name": "EserciziQM"}, {"id": "890eade620e440d98fe237253c37fcd6", "name": "Quantum"}, {"id": "cc8a177a5eac46f59f233444be94a3ec", "name": "Test"}, {"id": "df17608098a54adfa322ab208162b936", "name": "Relativity"}];
 const MILKEX = "http://127.0.0.1:47615";
 const projOf = new Map();
 for (const p of PROJECTS) projOf.set(p.name, { ...p, sims: [] });
 for (const s of DATA) { const k = s.project || "Altro"; if (!projOf.has(k)) projOf.set(k, { name: k, sims: [] }); projOf.get(k).sims.push(s); }
-const projects = [...projOf.values()].filter(p => p.sims.length);
-const T = p => (projOf.get(p) || {}).title || p;
+const projects = [...projOf.values()];
 const ord = (a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.time - b.time;
 
 let proj = "", current = "", chapters = [];
@@ -217,10 +216,10 @@ function render(anim) {
 
 function titles() {
   const n = projOf.get(proj).sims.length;
-  $("htitle").innerHTML = esc(T(proj)) + ' <span class="psi">|ψ(t)⟩</span>';
+  $("htitle").innerHTML = esc(proj) + ' <span class="psi">|ψ(t)⟩</span>';
   $("hsub").textContent = "Le simulazioni di questo progetto, divise per capitolo. Scegli un capitolo oppure scorri l'elenco.";
   $("meta").textContent = `N = ${n} ${n === 1 ? "simulazione" : "simulazioni"} · ${chapters.length} ${chapters.length === 1 ? "capitolo" : "capitoli"}`;
-  document.title = T(proj) + " · Simulazioni MILKeX";
+  document.title = proj + " · Simulazioni MILKeX";
 }
 
 function home() {
@@ -232,7 +231,7 @@ function home() {
   $("meta").textContent = `N = ${tot} ${tot === 1 ? "simulazione" : "simulazioni"} · ${withS.length} ${withS.length === 1 ? "progetto" : "progetti"} con simulazioni`;
   document.title = "Simulazioni MILKeX";
   const box = $("home"); box.replaceChildren();
-  const letter = p => esc(((p.title || p.name).replace(/^Appunti( di)? /i, "").trim().charAt(0) || "?").toUpperCase());
+  const letter = p => esc((p.name.trim().charAt(0) || "?").toUpperCase());
   if (withS.length) {
     box.append(h("div", { class: "plab" }, "Progetti con simulazioni"));
     const g = h("div", { class: "projs" });
@@ -240,7 +239,7 @@ function home() {
       const chs = [...new Set([...p.sims].sort(ord).map(s => s.section || "Altro"))];
       const a = h("a", { class: "proj", href: hashOf(p.name) });
       a.onclick = e => { e.preventDefault(); go(p.name, ""); };
-      a.innerHTML = `<div class="ph"><div class="lt">${letter(p)}</div><div class="pn"><b>${esc(p.title || p.name)}</b><span>${p.sims.length} ${p.sims.length === 1 ? "simulazione" : "simulazioni"} · ${chs.length} ${chs.length === 1 ? "capitolo" : "capitoli"}</span></div></div>` +
+      a.innerHTML = `<div class="ph"><div class="lt">${letter(p)}</div><div class="pn"><b>${esc(p.name)}</b><span>${p.sims.length} ${p.sims.length === 1 ? "simulazione" : "simulazioni"} · ${chs.length} ${chs.length === 1 ? "capitolo" : "capitoli"}</span></div></div>` +
         `<div class="chs">${chs.slice(0, 4).map(c => `<span>${esc(c)}</span>`).join("")}${chs.length > 4 ? `<span>+${chs.length - 4}</span>` : ""}</div><span class="go">Apri le simulazioni →</span>`;
       g.append(a);
     }

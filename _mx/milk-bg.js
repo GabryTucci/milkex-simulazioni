@@ -414,15 +414,10 @@
     dark() ? drawSpace(t) : drawQuantum(t);
   }
   let last = 0;
-  let drawnStill = "", cleared = false;
+  let drawnStill = "";
   function loop(t) {
     requestAnimationFrame(loop);
     const RC = document.documentElement.classList;
-    if (window.MX_PLAYGROUND && !window.MX_PLAYGROUND()) {        // MILKeX Mobile fuori dai giochi: tela vuota, nessun calcolo
-      if (!cleared) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); cleared = true; drawnStill = ""; }
-      return;
-    }
-    cleared = false;
     // dimensioni sempre allineate alla finestra (anche a sfondo fermo): niente tela stirata né vuota all'avvio
     { const L = host.getBoundingClientRect().left;
       if (!W || !H || Math.abs(cv.clientWidth - W) > 1 || Math.abs(cv.clientHeight - H) > 1 || Math.abs((innerWidth - L) - W) > 1) size(); }

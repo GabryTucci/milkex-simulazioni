@@ -430,6 +430,9 @@
   }
   size();
   addEventListener("resize", size);
+  // il telefono può svuotare le tele quando l'app va in secondo piano: al ritorno si ricostruiscono
+  const back = () => { if (!document.hidden) size(); };
+  document.addEventListener("visibilitychange", back); addEventListener("pageshow", back); cv.addEventListener("contextrestored", back);
   if (window.ResizeObserver) new ResizeObserver(() => { size(); drawnStill = ""; }).observe(cv);
   addEventListener("pageshow", () => { size(); drawnStill = ""; });
   new MutationObserver(() => requestAnimationFrame(frame)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

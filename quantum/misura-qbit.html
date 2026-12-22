@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misurare un qubit: probabilità, collasso e indeterminazione</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.35em .1em;margin:.6em 0}.katex-display>.katex{white-space:nowrap}</style>
+<script>
+/* kit MILKeX per le formule */
+(function(){var q=[],ready=false,D=[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+M={"\\ket":"\\left|#1\\right\\rangle","\\bra":"\\left\\langle#1\\right|","\\braket":"\\left\\langle#1\\middle|#2\\right\\rangle","\\ave":"\\left\\langle#1\\right\\rangle","\\Tr":"\\operatorname{Tr}","\\Id":"\\mathbb{1}"};
+window.tex=function(el,src,display){el.setAttribute("data-tex",src);if(ready&&window.katex){katex.render(src,el,{throwOnError:false,displayMode:!!display,macros:M});}else{el.textContent=src;q.push([el,src,display]);}};
+window.mathify=function(root){if(ready&&window.renderMathInElement){renderMathInElement(root||document.body,{delimiters:D,throwOnError:false,macros:M});}else{q.push([root||document.body]);}};
+window.addEventListener("load",function(){ready=true;var a=q.splice(0);for(var i=0;i<a.length;i++){if(a[i].length>1)tex(a[i][0],a[i][1],a[i][2]);else mathify(a[i][0]);}mathify(document.body);});})();
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4fb;--fg:#1d1830;--mut:#625b78;--card:#fff;--bd:#e2dcf2;--soft:#f0ecf9;--ac:#6d3fd0;--c1:#2563eb;--c2:#e8590c;--c3:#7b4fd6;--c4:#0f9d8a;--ok:#15803d;--bad:#b91c1c;--wall:#d6cfe8}
+@media (prefers-color-scheme:dark){:root{--bg:#14111c;--fg:#ece8f6;--mut:#a9a2bd;--card:#1f1a2b;--bd:#352c49;--soft:#2a2339;--ac:#b18cff;--c1:#60a5fa;--c2:#fdba74;--c3:#c4a8ff;--c4:#5eead4;--ok:#4ade80;--bad:#f87171;--wall:#463b5e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:16px}
+header.top h1{font-size:1.4rem;margin:.1rem 0 .2rem;line-height:1.25}
+header.top p{margin:.15rem 0;color:var(--mut)}
+.start{display:inline-block;margin:.5rem 0 .2rem;padding:.45rem .75rem;border-radius:.6rem;background:var(--soft);border:1px solid var(--bd);color:var(--fg)}
+.start b{color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;min-width:0}
+.card h2{font-size:1rem;margin:0 0 .5rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+canvas{display:block;width:100%;touch-action:none}
+.hint{font-size:.88rem;color:var(--mut);margin:.3rem 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5rem 0}
+button{font:inherit;font-size:.92rem;min-height:36px;padding:.35rem .8rem;border-radius:9px;border:1px solid var(--bd);background:var(--soft);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--ac)}button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.ctl{margin:.55rem 0}
+.ctl .lab{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+.ctl .lab output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--ac);min-height:28px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.vals>div{background:var(--soft);border-radius:9px;padding:.35rem .55rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;align-items:baseline;min-width:0}
+.vals>div>b{margin-left:auto;text-align:right}
+.vals b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;margin-bottom:.3rem}
+.legend span{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.legend i{width:16px;height:4px;border-radius:2px;display:inline-block}
+.legend .off{opacity:.35;text-decoration:line-through}
+details.adv{margin-top:.6rem}details.adv summary{cursor:pointer;color:var(--mut);font-size:.92rem}
+.obs ol{padding-left:1.2rem;margin:.3rem 0}.obs li{margin:.45rem 0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px 0 6px}
+/* intestazione, guida e impaginazione per telefono e tablet */
+a.home{display:inline-flex;align-items:center;gap:.3rem;font-size:.88rem;color:var(--ac);text-decoration:none;margin-bottom:.5rem}
+a.home:hover{text-decoration:underline}
+.hrow{display:flex;gap:14px;align-items:center}
+.hico{flex:none;width:54px;height:54px;border-radius:14px;background:var(--soft);border:1px solid var(--bd);display:grid;place-items:center}
+.hico svg{width:32px;height:32px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hico svg .a2{stroke:var(--c2)}
+.chap{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}
+a.jump{display:inline-flex;align-items:center;gap:.4rem;margin:.5rem 0 0 .2rem;font-size:.92rem;color:var(--ac);font-weight:600;text-decoration:none}
+a.jump:hover{text-decoration:underline}
+.guide .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+.guide h3{font-size:.98rem;margin:.2rem 0 .4rem;color:var(--ac)}
+.guide ol{padding-left:1.3rem;margin:.2rem 0}.guide li{margin:.45rem 0}
+.guide p{margin:.3rem 0 .7rem}
+html{scroll-behavior:smooth}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.guide .g2{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media (max-width:600px){main{padding:12px}header.top h1{font-size:1.18rem}.hico{width:44px;height:44px}.hico svg{width:26px;height:26px}
+  .card{padding:12px;border-radius:12px}.start{display:block}.vals{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+  button{min-height:40px}.row{gap:6px}}
+</style>
+<style>
+#phas{height:210px}
+#hist{height:220px}
+.state{font-size:1.05rem;margin:.2rem 0 .4rem;min-height:2.4em;overflow-x:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:.3rem 0 .6rem}
+.seg button{text-align:left;line-height:1.3}
+.seg small{display:block;color:inherit;opacity:.8;font-size:.82rem}
+.formula{background:var(--soft);border-radius:10px;padding:.2rem .6rem;margin:.4rem 0;overflow-x:auto}
+#log{min-height:3em;font-size:.92rem;padding:.4rem .6rem;border-left:3px solid var(--ac);background:var(--soft);border-radius:6px;margin:.5rem 0}
+.flash{animation:fl .8s}
+@keyframes fl{0%{background:var(--ac);color:#fff}100%{}}
+</style>
+
+
+
+
+
+<!--mx-skin--><link rel="stylesheet" href="../_mx/mx.css"><link rel="stylesheet" href="../_mx/skin.css"><script src="../_mx/mx.js"></script><!--/mx-skin-->
+</head>
+<body>
+<main>
+<header class="top">
+  <a class="home" href="../">← Tutte le simulazioni</a>
+  <div class="hrow"><div class="hico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path class="a2" d="M12 17l4-6"/><circle cx="12" cy="17" r="1.4"/><path d="M6 21h3M15 21h3"/></svg></div><div><div class="chap">Stati, operatori e misure</div><h1>Misurare un qubit: probabilità, collasso e indeterminazione</h1></div></div>
+  <p>Lo stato $\ket{\psi}=a_+\ket{+}+a_-\ket{-}$ è fatto da due ampiezze complesse. Una misura dà un risultato a caso, con probabilità $P_s=|\braket{s}{\psi}|^2$, e fa collassare lo stato sull'autostato trovato.</p>
+  <div class="start"><b>Inizia da qui:</b> guarda l'istogramma che si riempie misurando tante copie dello stato. Poi premi <b>Misura una volta</b> e guarda come cambia lo stato.</div>
+  <a class="jump" href="#guida">📖 Come si usa e la teoria ↓</a>
+</header>
+
+<div class="grid">
+  <div class="stack">
+    <section class="card">
+      <h2>Lo stato del qubit</h2>
+      <div class="state" id="stateTex"></div>
+      <canvas id="phas" role="img" aria-label="Le due ampiezze come frecce nel piano complesso"></canvas>
+      <p class="hint">Ogni ampiezza è una freccia nel piano complesso: la lunghezza è $|a_\pm|$, l'angolo è la fase. Il cerchio ha raggio 1.</p>
+      <div class="ctl" title="Probabilità di trovare + misurando A. Gli appunti scrivono a₊ = ρ, quindi P₊ = ρ²">
+        <div class="lab"><span>Probabilità di $\ket{+}$: $P_+=|a_+|^2=\rho^2$</span><output id="ppO"></output></div>
+        <input type="range" id="pp" min="0" max="1" step="0.005" value="0.8">
+      </div>
+      <div class="ctl" title="Fase relativa tra le due ampiezze: a₋ = √(1−ρ²) e^{iφ}">
+        <div class="lab"><span>Fase relativa $\varphi$</span><output id="phO"></output></div>
+        <input type="range" id="ph" min="0" max="360" step="1" value="90">
+      </div>
+      <div class="row" id="presets"></div>
+    </section>
+
+    <section class="card">
+      <h2>Indeterminazione tra $A$ e $B$</h2>
+      <div class="formula" id="robTex"></div>
+      <div class="vals">
+        <div><span>$\ave{A}$</span><b id="vA"></b></div>
+        <div><span>$\ave{B}$</span><b id="vB"></b></div>
+        <div><span>$\Delta^2A_\psi$</span><b id="vdA"></b></div>
+        <div><span>$\Delta^2B_\psi$</span><b id="vdB"></b></div>
+        <div><span>prodotto</span><b id="vprod"></b></div>
+        <div><span>limite $\frac14|\ave{[A,B]}|^2$</span><b id="vbound"></b></div>
+      </div>
+      <p class="hint" id="robNote"></p>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <h2>La misura</h2>
+      <div class="seg" id="seg">
+        <button data-b="A" class="on" title="A = |+⟩⟨+| − |−⟩⟨−|: risultati +1 (stato |+⟩) e −1 (stato |−⟩)">Misura $A$<small>base $\{\ket{+},\ket{-}\}$</small></button>
+        <button data-b="B" title="B = |ψ₁⟩⟨ψ₁| − |ψ₂⟩⟨ψ₂|, con |ψ₁,₂⟩ = (|+⟩ ± |−⟩)/√2: risultati +1 e −1">Misura $B$<small>base $\{\ket{\psi_1},\ket{\psi_2}\}$</small></button>
+      </div>
+      <div class="formula" id="probTex"></div>
+      <div class="row">
+        <button class="pri" id="once" title="Una sola misura sullo stato: il risultato è casuale e lo stato collassa">Misura una volta</button>
+        <button id="run" title="Misura tante copie identiche dello stato, una dopo l'altra (lo stato non cambia)">⏸ Ferma le misure ripetute</button>
+        <button id="clr" title="Azzera l'istogramma">Azzera</button>
+      </div>
+      <div id="log"></div>
+      <canvas id="hist" role="img" aria-label="Istogramma dei risultati"></canvas>
+      <div class="vals" style="margin-top:.4rem">
+        <div><span>misure fatte</span><b id="vN"></b></div>
+        <div><span>media dei risultati</span><b id="vMean"></b></div>
+        <div><span>valore atteso</span><b id="vExp"></b></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="card guide" id="guida" style="margin-top:14px">
+  <h2>📖 Guida all'uso</h2>
+  <div class="g2">
+    <div><h3>Come si usa</h3><ol><li>In alto a sinistra c'è lo stato $\ket\psi=a_+\ket++a_-\ket-$: le due frecce sono le ampiezze complesse $a_\pm$ (lunghezza = modulo, angolo = fase).</li><li>Scegli lo stato con i due cursori ($P_+$ e la fase $\varphi$) oppure con i pulsanti degli stati pronti.</li><li>A destra scegli cosa misurare: $A$ (base $\ket\pm$) o $B$ (base $\ket{\psi_{1,2}}$). L'istogramma si riempie con le misure su tante copie dello stato.</li><li>Premi “Misura una volta” per fare una sola misura: lo stato collassa. Guarda in basso il controllo dell'indeterminazione.</li></ol></div>
+    <div><h3>La fisica in breve</h3><p>Uno stato di un sistema a due livelli è $\ket\psi=a_+\ket++a_-\ket-$ con $|a_+|^2+|a_-|^2=1$. Misurando un'osservabile si ottiene uno dei suoi autovalori, <b>a caso</b>, con probabilità $P_s=|\braket{s}{\psi}|^2=\bra\psi\Pi_s\ket\psi$, dove $\Pi_s=\ket s\bra s$ è il proiettore sull'autostato. Ripetendo la misura su tante copie identiche le frequenze tendono alle probabilità e la media a $\ave A=\sum_i\lambda_iP_i$.</p>
+<p>Dopo una singola misura lo stato <b>collassa</b> sull'autostato trovato ($\Pi_s\ket\psi$ normalizzato): rifacendo subito la stessa misura si ottiene sempre lo stesso risultato. Due osservabili che non commutano, come $A$ e $B$, non hanno autostati comuni: misurarne una cancella l'informazione sull'altra, e vale $\Delta^2A\,\Delta^2B\ge\frac14|\ave{[A,B]}|^2$. La fase relativa $\varphi$ non cambia le probabilità di $A$ ma cambia quelle di $B$, attraverso l'interferenza tra $a_+$ e $a_-$.</p></div>
+  </div>
+</section>
+<section class="card obs" style="margin-top:14px">
+  <h2>🔬 Esperimenti da provare</h2>
+  <ol>
+    <li><b>Frequenze e probabilità.</b> Con le misure ripetute le barre si avvicinano alle linee tratteggiate $P_\pm$, e la media dei risultati si avvicina a $\ave{A}=\lambda_+P_++\lambda_-P_-=P_+-P_-$. Più misure fai, più l'accordo migliora.</li>
+    <li><b>Il collasso.</b> Premi “Misura una volta”: lo stato salta su $\ket{+}$ o su $\ket{-}$, cioè su $\Pi_s\ket{\psi}$ normalizzato. Rifai subito la stessa misura: ottieni sempre lo stesso risultato, perché ora $P_s=1$.</li>
+    <li><b>Una misura disturba l'altra.</b> Scegli lo stato $\ket{\psi_1}$ e misura $B$: esce sempre $+1$. Ora misura una volta $A$ e torna su $B$: adesso $-1$ esce metà delle volte. La misura di $A$ ha cancellato l'informazione che $B$ leggeva.</li>
+    <li><b>La fase si vede solo in un'altra base.</b> Muovi la fase $\varphi$: le probabilità di $A$ non cambiano, quelle di $B$ sì. In $P_{\psi_1}=\frac12|a_++a_-|^2$ il termine di interferenza $\mathrm{Re}(a_+^*a_-)$ dipende proprio da $\varphi$. Per questo, per conoscere tutto lo stato, servono misure di osservabili che non commutano.</li>
+    <li><b>Indeterminazione.</b> Un autostato di $A$ ha $\Delta^2A_\psi=0$ ma $\Delta^2B_\psi=1$: non si può conoscere bene tutto insieme. Il prodotto $\Delta^2A_\psi\,\Delta^2B_\psi$ non scende mai sotto il limite: con $\varphi=90^\circ$ e $P_+=0{,}8$ lo tocca esattamente.</li>
+  </ol>
+</section>
+<footer>Simulazione creata con MILKeX</footer>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const num = (x, d = 3) => { if (Math.abs(x) < 0.5 * 10 ** -d) x = 0; return x.toFixed(d).replace("-", "−").replace(".", ","); };
+const tnum = (x, d = 3) => num(x, d).replace("−", "-").replace(",", "{,}");     // numero dentro una formula LaTeX
+const R2 = Math.SQRT1_2;
+
+// ---- stato: a₊ = ρ ∈ [0,1], a₋ = √(1−ρ²) e^{iφ} (come negli appunti)
+let rho = Math.sqrt(0.8), phi = Math.PI / 2;
+let basis = "A", counts = [0, 0], running = true, acc = 0, flashT = 0;
+function amps() { const m = Math.sqrt(Math.max(0, 1 - rho * rho)); return { ap: rho, amRe: m * Math.cos(phi), amIm: m * Math.sin(phi) }; }
+// probabilità del risultato +1 nella base scelta
+function probPlus() {
+  const a = amps();
+  if (basis === "A") return a.ap * a.ap;
+  return 0.5 * ((a.ap + a.amRe) ** 2 + a.amIm ** 2);          // |⟨ψ₁|ψ⟩|² = ½|a₊ + a₋|²
+}
+function expect() {      // ⟨A⟩ = ⟨σ₃⟩, ⟨B⟩ = ⟨σ₁⟩, ⟨σ₂⟩ (per il commutatore [A,B] = 2iσ₂)
+  const a = amps(), P = a.ap * a.ap;
+  return { A: 2 * P - 1, B: 2 * a.ap * a.amRe, S2: 2 * a.ap * a.amIm };
+}
+
+// ---- disegno
+function setup(cv) {
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+  const g = cv.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); return { g, W: r.width, H: r.height };
+}
+function arrow(g, x0, y0, x1, y1, col, w) {
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w;
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+  const L = Math.hypot(x1 - x0, y1 - y0); if (L < 4) return;
+  const ux = (x1 - x0) / L, uy = (y1 - y0) / L, h = 9;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - h * ux + h * .5 * uy, y1 - h * uy - h * .5 * ux); g.lineTo(x1 - h * ux - h * .5 * uy, y1 - h * uy + h * .5 * ux); g.closePath(); g.fill();
+}
+function drawPhasors() {
+  const { g, W, H } = setup($("phas")); g.clearRect(0, 0, W, H);
+  const a = amps(), R = Math.min(W / 4 - 14, (H - 44) / 2), items = [["a₊", a.ap, 0, "--c1"], ["a₋", a.amRe, a.amIm, "--c2"]];
+  items.forEach(([lab, re, im, col], k) => {
+    const cx = W * (k ? 0.75 : 0.25), cy = 14 + R;
+    g.strokeStyle = css("--bd"); g.lineWidth = 1;
+    g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+    g.beginPath(); g.moveTo(cx - R - 6, cy); g.lineTo(cx + R + 6, cy); g.moveTo(cx, cy - R - 6); g.lineTo(cx, cy + R + 6); g.stroke();
+    g.fillStyle = css("--mut"); g.font = "11px system-ui"; g.textAlign = "left";
+    g.fillText("Re", cx + R - 10, cy - 5); g.fillText("Im", cx + 5, cy - R + 4);
+    arrow(g, cx, cy, cx + re * R, cy - im * R, css(col), 3);
+    g.fillStyle = css(col); g.font = "600 14px system-ui"; g.textAlign = "center";
+    g.fillText(`${lab}   |${lab}|² = ${num(re * re + im * im, 2)}`, cx, H - 8);
+  });
+}
+function drawHist() {
+  const { g, W, H } = setup($("hist")); g.clearRect(0, 0, W, H);
+  const Pp = probPlus(), tot = counts[0] + counts[1];
+  const L = 40, R = 12, T = 14, B = 40, h = H - T - B;
+  g.font = "11px system-ui"; g.textAlign = "right"; g.fillStyle = css("--mut"); g.strokeStyle = css("--bd"); g.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) { const y = T + h * (1 - k / 4); g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); g.fillText(num(k / 4, 2), L - 6, y + 4); }
+  const names = basis === "A" ? ["+1  →  |+⟩", "−1  →  |−⟩"] : ["+1  →  |ψ₁⟩", "−1  →  |ψ₂⟩"];
+  const bw = (W - L - R) / 2;
+  [[Pp, "--c1"], [1 - Pp, "--c2"]].forEach(([P, col], i) => {
+    const x = L + i * bw + bw * .2, w = bw * .6, f = tot ? counts[i] / tot : 0;
+    g.fillStyle = css(col); g.globalAlpha = .8; g.fillRect(x, T + h * (1 - f), w, h * f); g.globalAlpha = 1;
+    g.setLineDash([6, 4]); g.strokeStyle = css("--fg"); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(x - 8, T + h * (1 - P)); g.lineTo(x + w + 8, T + h * (1 - P)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = css("--fg"); g.textAlign = "center"; g.font = "13px system-ui";
+    g.fillText(names[i], x + w / 2, H - 22);
+    g.fillStyle = css("--mut"); g.font = "11px system-ui";
+    g.fillText(`freq. ${tot ? num(f, 3) : "—"}   P = ${num(P, 3)}`, x + w / 2, H - 6);
+  });
+}
+// ---- testi con formule (aggiornati solo quando cambiano)
+let lastState = "", lastProb = "";
+function updateTexts() {
+  const a = amps(), m = Math.sqrt(Math.max(0, 1 - rho * rho)), deg = Math.round(phi * 180 / Math.PI) % 360;
+  let s;
+  if (m < 5e-4) s = String.raw`\ket{\psi}=\ket{+}`;
+  else if (rho < 5e-4) s = String.raw`\ket{\psi}=e^{i\,${deg}^\circ}\ket{-}`;
+  else s = String.raw`\ket{\psi}=${tnum(rho)}\,\ket{+}+${tnum(m)}\,e^{i\,${deg}^\circ}\ket{-}`;
+  if (s !== lastState) { tex($("stateTex"), s, true); lastState = s; }
+  const Pp = probPlus();
+  const p = basis === "A"
+    ? String.raw`\begin{aligned}P_{+}&=|\braket{+}{\psi}|^2=|a_+|^2=${tnum(Pp)}\\ P_{-}&=|\braket{-}{\psi}|^2=|a_-|^2=${tnum(1 - Pp)}\end{aligned}`
+    : String.raw`\begin{aligned}P_{\psi_1}&=|\braket{\psi_1}{\psi}|^2=\tfrac12|a_++a_-|^2\\&=\tfrac12+\underbrace{\mathrm{Re}(a_+^*a_-)}_{\text{interferenza}}=${tnum(Pp)}\\ P_{\psi_2}&=1-P_{\psi_1}=${tnum(1 - Pp)}\end{aligned}`;
+  if (p !== lastProb) { tex($("probTex"), p, true); lastProb = p; }
+  $("ppO").textContent = num(rho * rho, 3) + "  (ρ = " + num(rho, 3) + ")";
+  $("phO").textContent = deg + "°";
+}
+function updateVals() {
+  const e = expect(), dA = 1 - e.A * e.A, dB = 1 - e.B * e.B, prod = dA * dB, bound = e.S2 * e.S2;
+  $("vA").textContent = num(e.A); $("vB").textContent = num(e.B);
+  $("vdA").textContent = num(dA); $("vdB").textContent = num(dB);
+  $("vprod").textContent = num(prod, 4); $("vbound").textContent = num(bound, 4);
+  const sat = Math.abs(prod - bound) < 2e-3;
+  $("robNote").innerHTML = prod >= bound - 1e-9
+    ? `<span class="ok">✓ ${sat ? "Il limite è raggiunto esattamente (disuguaglianza saturata)." : "Il prodotto è sopra il limite, come deve essere."}</span>`
+    : `<span class="bad">✗</span>`;
+  const tot = counts[0] + counts[1], ev = 2 * probPlus() - 1;
+  $("vN").textContent = tot.toLocaleString("it-IT");
+  $("vMean").textContent = tot ? num((counts[0] - counts[1]) / tot) : "—";
+  $("vExp").textContent = num(ev);
+}
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  if (running) {
+    const tot = counts[0] + counts[1];
+    acc += dt * Math.min(400, 4 + tot * 0.6);           // all'inizio piano, poi sempre più veloce
+    const k = Math.floor(acc); acc -= k;
+    const Pp = probPlus();
+    for (let i = 0; i < k; i++) counts[Math.random() < Pp ? 0 : 1]++;
+  }
+  updateTexts(); updateVals(); drawPhasors(); drawHist();
+  requestAnimationFrame(frame);
+}
+
+// ---- controlli
+function setRun(v) { running = v; $("run").textContent = v ? "⏸ Ferma le misure ripetute" : "▶ Misure ripetute su copie identiche"; }
+function stateChanged() { counts = [0, 0]; acc = 0; }
+$("pp").addEventListener("input", () => { rho = Math.sqrt(+$("pp").value); stateChanged(); });
+$("ph").addEventListener("input", () => { phi = +$("ph").value * Math.PI / 180; stateChanged(); });
+function syncSliders() { $("pp").value = (rho * rho).toFixed(3); $("ph").value = Math.round(phi * 180 / Math.PI) % 360; }
+document.querySelectorAll("#seg button").forEach(b => b.onclick = () => {
+  basis = b.dataset.b; document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b)); stateChanged();
+  $("log").textContent = basis === "A" ? "Ora misuri A: i risultati possibili sono +1 (stato |+⟩) e −1 (stato |−⟩)." : "Ora misuri B: i risultati possibili sono +1 (stato |ψ₁⟩) e −1 (stato |ψ₂⟩).";
+});
+$("once").onclick = () => {
+  setRun(false);
+  const Pp = probPlus(), plus = Math.random() < Pp;
+  // collasso: lo stato diventa l'autostato trovato (Π_s|ψ⟩ normalizzato)
+  if (basis === "A") { rho = plus ? 1 : 0; }
+  else { rho = R2; phi = plus ? 0 : Math.PI; }
+  syncSliders(); counts = [0, 0]; counts[plus ? 0 : 1] = 1;
+  const st = basis === "A" ? (plus ? "|+⟩" : "|−⟩") : (plus ? "|ψ₁⟩" : "|ψ₂⟩");
+  $("log").textContent = `Risultato ${plus ? "+1" : "−1"} (aveva probabilità ${num(plus ? Pp : 1 - Pp, 3)}). Lo stato è collassato su ${st}: rifai la stessa misura e uscirà sempre ${plus ? "+1" : "−1"}.`;
+  $("log").classList.remove("flash"); void $("log").offsetWidth; $("log").classList.add("flash");
+};
+$("run").onclick = () => setRun(!running);
+$("clr").onclick = () => stateChanged();
+const presets = [
+  [String.raw`$\ket{+}$`, 1, 0], [String.raw`$\ket{-}$`, 0, 0],
+  [String.raw`$\ket{\psi_1}=\frac{\ket{+}+\ket{-}}{\sqrt2}$`, R2, 0], [String.raw`$\ket{\psi_2}=\frac{\ket{+}-\ket{-}}{\sqrt2}$`, R2, 180],
+  [String.raw`$\frac{\ket{+}+i\ket{-}}{\sqrt2}$`, R2, 90], [String.raw`$\sqrt{\tfrac34}\ket{+}+i\sqrt{\tfrac14}\ket{-}$`, Math.sqrt(0.75), 90]];
+for (const [l, r, d] of presets) {
+  const b = document.createElement("button"); b.innerHTML = l; b.title = "Prepara questo stato";
+  b.onclick = () => { rho = r; phi = d * Math.PI / 180; syncSliders(); stateChanged(); setRun(true); $("log").textContent = "Stato preparato: ora le misure ripetute ne stimano le probabilità."; };
+  $("presets").append(b);
+}
+mathify($("presets"));
+tex($("robTex"), String.raw`\begin{gathered}\Delta^2A_\psi\,\Delta^2B_\psi\ \ge\ \tfrac14\,|\bra{\psi}[A,B]\ket{\psi}|^2\\ \text{con }[A,B]=2i\sigma_2\end{gathered}`, true);
+$("log").textContent = "Misure ripetute in corso su tante copie identiche dello stato: ogni copia dà +1 o −1 a caso.";
+syncSliders();
+requestAnimationFrame(frame);
+</script>
+
+
+
+
+
+<!--mx-skin--><script src="../_mx/milk-bg.js"></script><!--/mx-skin-->
+</body>
+</html>

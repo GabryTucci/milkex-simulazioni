@@ -123,7 +123,7 @@
     if (all) return ctx.putImageData(img, 0, 0); const x = max(0, cx - 66), y = max(0, cy - 44); ctx.putImageData(img, 0, 0, x, y, min(w - x, 132), min(h - y, 88));
   }
   let last = 0;
-  function loop(t) { requestAnimationFrame(loop); if (hidden || document.hidden || still() || HOME && host.scrollTop > HPX || t - last < (root.classList.contains("bglite") ? 160 : 82) && t - tj > 600) return; last = t; draw(t); }
+  function loop(t) { requestAnimationFrame(loop); if (hidden || document.hidden || root.classList.contains("mxplaying") && !root.classList.contains("mxmini") || still() || HOME && host.scrollTop > HPX || t - last < (root.classList.contains("bglite") || root.classList.contains("mxeco") ? 160 : 82) && t - tj > 600) return; last = t; draw(t); }
   window.MX_SCENE = f => { const n = { all: 3, mine: 2, shared: 1, invites: 2, archived: 0, trashed: 0 }[f] ?? 3; if (n === state) return; const t = performance.now(); prev = state; state = n; tj = flare = t; if (still()) draw(t, true); };
   new MutationObserver(() => { if ((root.dataset.theme || "light") !== theme) size(); else if (still()) draw(0, true); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
   HOME ? new ResizeObserver(size).observe(host) : (size(), addEventListener("resize", size));

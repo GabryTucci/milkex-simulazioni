@@ -30,7 +30,8 @@
         remove() { cancelAnimationFrame(raf); cv.remove(); } };
     },
     // cambio di schermata nella stessa pagina: copre, cambia, scopre
-    swap(fn, cls, end) { const v = this.veil(this.at(), false, cls); document.body.append(v.el); let done = false; const go = () => { if (done) return; done = true; fn(); setTimeout(() => v.open(end), 60); }; v.cover(go); setTimeout(go, 700); }
+    // salta: il passaggio lo sta già facendo qualcun altro (lo zoom dalla stanza dei giochi)
+    swap(fn, cls, end) { if (this.salta) { fn(); if (end) end(); return; } const v = this.veil(this.at(), false, cls); document.body.append(v.el); let done = false; const go = () => { if (done) return; done = true; fn(); setTimeout(() => v.open(end), 60); }; v.cover(go); setTimeout(go, 700); }
   };
 })();
 /* MILKeX — strato comune del sito delle simulazioni (pagina iniziale e ogni simulazione).

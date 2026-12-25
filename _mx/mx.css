@@ -12,30 +12,31 @@
 
 /* ---------- comandi: tema ed effetti ---------- */
 .mxctl{display:flex;gap:8px;align-items:center;flex:none;position:relative}
-.mxbtn{flex:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--mx-line2);background:var(--mx-panel);color:var(--mx-ink2);
+.mxbtn{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--mx-line2);background:var(--mx-panel);color:var(--mx-ink2);
   display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s,border-color .15s,color .15s;font:inherit}
 .mxbtn:hover{color:var(--mx-purple);border-color:var(--mx-purple)}
-.mxbtn:active{transform:scale(.96)}
+.mxbtn:active{transform:translateY(1px)}
+:is(.mxbtn,.mxpop input):focus-visible{outline:2px solid var(--mx-purple);outline-offset:2px}
 .mxbtn svg{width:18px;height:18px}
 .mxbtn[aria-expanded="true"]{color:var(--mx-purple);border-color:var(--mx-purple);background:var(--mx-purple-soft)}
 .mxpop{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(300px,calc(100vw - 32px));padding:14px 16px 12px;border-radius:12px;
   background:var(--mx-panel);border:1px solid var(--mx-line);box-shadow:0 2px 6px rgba(29,23,38,.08),0 18px 40px -12px rgba(29,23,38,.25);
-  color:var(--mx-ink);font:14px/1.45 "Geist",system-ui,sans-serif;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s}
-.mxpop.on{opacity:1;transform:none;pointer-events:auto}
+  color:var(--mx-ink);font:14px/1.45 "Geist",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s,visibility .15s}   /* visibility: chiuso, il cursore non si raggiunge con Tab */
+.mxpop.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .mxpop .fxtop{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
 .mxpop .fxtop span{font-weight:500}
-.mxpop .fxtop b{margin-left:auto;font-family:"Geist Mono",ui-monospace,monospace;font-weight:400;font-size:12.5px;color:var(--mx-accent)}
-.mxpop p{margin:2px 0 6px;color:var(--mx-muted);font-size:13px}
-.mxpop input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:10px 0 6px;border-radius:0;border:0;padding:0;cursor:pointer;min-height:0;
-  background:linear-gradient(90deg,var(--mx-purple) var(--p,100%),var(--mx-line2) var(--p,100%))}
+.mxpop .fxtop b{margin-left:auto;font-family:"Geist Mono",ui-monospace,monospace;font-weight:400;font-size:12px;color:var(--mx-accent-text)}
+.mxpop p{margin:2px 0 6px;color:var(--mx-muted);font-size:12px}
+.mxpop input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:2px 0 0;border-radius:0;border:0;padding:0;cursor:pointer;min-height:0;
+  background:linear-gradient(90deg,var(--mx-purple) var(--p,100%),var(--mx-line2) var(--p,100%)) center/100% 6px no-repeat}   /* il filo è di 6px, l'area da premere di 24 (44 col dito) */
 .mxpop input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:18px;border-radius:0;background:var(--mx-accent);border:0}
 .mxpop input[type=range]::-moz-range-thumb{width:14px;height:18px;border-radius:0;background:var(--mx-accent);border:0}
-.mxpop .fxends{display:flex;justify-content:space-between;font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;color:var(--mx-muted)}
-.mxpop .fxl{display:flex;gap:8px;font-size:12.5px;color:var(--mx-muted);padding:2px 0}
+.mxpop .fxends{display:flex;justify-content:space-between;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:var(--mx-muted)}
+.mxpop .fxl{display:flex;gap:8px;font-size:12px;color:var(--mx-muted);padding:2px 0}
 .mxpop .fxl b{font-weight:500;min-width:76px;color:var(--mx-ink2)}
 .mxpop .fxl.on b{color:var(--mx-purple)}.mxpop .fxl.on{color:var(--mx-ink2)}
 .mxpop .fxls{margin-top:8px;padding-top:8px;border-top:1px solid var(--mx-line)}
-@media (pointer:coarse){.mxbtn{width:44px;height:44px}.mxpop input[type=range]{height:8px}.mxpop input[type=range]::-webkit-slider-thumb{width:26px;height:26px}}
+@media (pointer:coarse){.mxbtn{width:44px;height:44px}.mxpop input[type=range]{height:44px;margin:0;background-size:100% 8px}.mxpop input[type=range]::-webkit-slider-thumb{width:26px;height:26px}}
 
 /* cambio tema: dissolvenza breve (View Transitions, dove c'è) */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -44,7 +45,7 @@
 html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
 
 /* colori dei comandi (uguali in tutte le pagine) */
-:root{--mx-panel:#fffcf6;--mx-ink:#1d1726;--mx-ink2:#4a4357;--mx-muted:#7a7385;--mx-line:rgba(29,23,38,.09);--mx-line2:rgba(29,23,38,.16);
-  --mx-accent:#db6a2c;--mx-purple:#7a4fd0;--mx-purple-soft:#f3eefd}
+:root{--mx-panel:#fffcf6;--mx-ink:#1d1726;--mx-ink2:#4a4357;--mx-muted:#6d6678;--mx-line:rgba(29,23,38,.09);--mx-line2:rgba(29,23,38,.16);
+  --mx-accent:#db6a2c;--mx-accent-text:#a84b17;--mx-purple:#7a4fd0;--mx-purple-soft:#f3eefd}
 :root[data-theme="dark"]{--mx-panel:#1a1529;--mx-ink:#efeaf8;--mx-ink2:#c9c0dc;--mx-muted:#9a90b2;--mx-line:rgba(239,234,248,.08);--mx-line2:rgba(239,234,248,.15);
-  --mx-accent:#f2914f;--mx-purple:#a184ec;--mx-purple-soft:rgba(161,132,236,.14)}
+  --mx-accent:#f2914f;--mx-accent-text:#f2914f;--mx-purple:#a184ec;--mx-purple-soft:rgba(161,132,236,.14)}

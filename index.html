@@ -8,137 +8,132 @@
 <link rel="stylesheet" href="_mx/mx.css">
 <script src="_mx/mx.js"></script>
 <style>
+/* token con gli stessi nomi e valori di milk.css: questa pagina è un sito a sé e milk.css qui non c'è */
 :root{color-scheme:light;
-  --bg:#f6f1e8;--panel:#fffcf6;--panel2:#f8f3ea;--cream2:#efe8dc;
-  --ink:#1d1726;--ink2:#4a4357;--muted:#7a7385;--line:rgba(29,23,38,.09);--line2:rgba(29,23,38,.16);
-  --accent:#db6a2c;--purple:#7a4fd0;--purple-soft:#f3eefd;
+  --milk:#fffcf6;--cream:#f6f1e8;--cream-2:#efe8dc;--ink:#1d1726;--ink-2:#4a4357;--ink-3:#6d6678;
+  --line:rgba(29,23,38,.09);--line-2:rgba(29,23,38,.16);
+  --bg:var(--cream);--panel:var(--milk);--panel2:#f8f3ea;--muted:var(--ink-3);
+  --accent:#db6a2c;--accent-text:#a84b17;--accent-soft:#fdf1e8;--purple:#7a4fd0;--purple-soft:#f3eefd;
+  --btn:#b8511a;--btn-h:#a24414;--btn-t:#fffcf6;--key:rgba(29,23,38,.22);
+  --u:1px;
+  --t-title:calc(36 * var(--u));--t-title-s:calc(28 * var(--u));--t-section:calc(21 * var(--u));--t-item:calc(16 * var(--u));--t-body:calc(14 * var(--u));--t-note:calc(12 * var(--u));
+  --s-1:calc(4 * var(--u));--s-2:calc(8 * var(--u));--s-3:calc(12 * var(--u));--s-4:calc(16 * var(--u));--s-5:calc(24 * var(--u));--s-6:calc(32 * var(--u));--s-7:calc(48 * var(--u));
+  --r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--ease:cubic-bezier(.22,1,.36,1);
+  --caret:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238478a0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   --font-ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Geist Mono",ui-monospace,Consolas,monospace;
   --font-tex:"Latin Modern","Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;
-  --paper:linear-gradient(rgba(29,23,38,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(29,23,38,.035) 1px,transparent 1px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
-  --bg:#100c1b;--panel:#1a1529;--panel2:#211a33;--cream2:#221b35;
-  --ink:#efeaf8;--ink2:#c9c0dc;--muted:#9a90b2;--line:rgba(239,234,248,.08);--line2:rgba(239,234,248,.15);
-  --accent:#f2914f;--purple:#a184ec;--purple-soft:rgba(161,132,236,.14);--paper:none}}
+  --tap:36px;--bgo:.3;--scope-w:160px;--scope-h:96px}
 :root[data-theme="dark"]{color-scheme:dark;
-  --bg:#100c1b;--panel:#1a1529;--panel2:#211a33;--cream2:#221b35;
-  --ink:#efeaf8;--ink2:#c9c0dc;--muted:#9a90b2;--line:rgba(239,234,248,.08);--line2:rgba(239,234,248,.15);
-  --accent:#f2914f;--purple:#a184ec;--purple-soft:rgba(161,132,236,.14);--paper:none}
+  --milk:#1a1529;--cream:#100c1b;--cream-2:#221b35;--ink:#efeaf8;--ink-2:#c9c0dc;--ink-3:#9a90b2;
+  --line:rgba(239,234,248,.08);--line-2:rgba(239,234,248,.15);--panel2:#211a33;
+  --accent:#f2914f;--accent-text:#f2914f;--accent-soft:rgba(242,145,79,.14);--purple:#a184ec;--purple-soft:rgba(161,132,236,.14);
+  --btn:#f2914f;--btn-h:#ffa264;--btn-t:#1d1222;--key:rgba(0,0,0,.28);--bgo:.25}
+@media (pointer:coarse){:root{--tap:44px}}
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font-ui);-webkit-font-smoothing:antialiased}
-/* sfondo: milk-bg.js, orbitale (chiaro) o buco nero (scuro) in pixel */
-.wrap{position:relative;z-index:1}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 var(--t-body)/1.5 var(--font-ui);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,p{margin:0;font-weight:400}
 a{color:inherit}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+/* sfondo: milk-bg.js, un oggetto a pixel dietro alla pagina. Dove i testi gli passano sopra è attenuato, e i testi attenuati salgono a --ink-2: così il contrasto resta oltre 4,5 senza fondi pieni che lo tagliano */
+.milkbg{position:fixed;left:0;top:0;z-index:0;pointer-events:none;image-rendering:pixelated;opacity:var(--bgo)}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:var(--s-5) var(--s-5) var(--s-7)}
 
-.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 48px}
-header.top{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
-.mark{flex:none;width:44px;height:44px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
-.mark svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
-:root[data-theme="dark"] .mark{background:var(--panel2);border:1px solid var(--line2)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mark{background:var(--panel2);border:1px solid var(--line2)}}
-.logo{flex:none;width:44px;height:44px;border-radius:8px}
-.hero h1 .psi{font-style:italic;color:var(--purple);font-size:.62em;vertical-align:.18em;margin-left:.2em}
-.ch-item .sym{flex:none;width:22px;text-align:right;font-family:var(--font-tex);font-size:16px;color:var(--purple)}
-.brand .name{font-weight:600;font-size:15px;letter-spacing:.01em}
+/* testata */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding-bottom:var(--s-4);border-bottom:1px solid var(--line);margin-bottom:var(--s-5)}
+.brand{display:flex;align-items:center;gap:var(--s-3);min-width:0}
+.logo{flex:none;width:44px;height:44px;border-radius:var(--r-md)}
+.brand .name{font-weight:600;font-size:var(--t-item);line-height:1.3}
 .brand .name .e{display:inline-block;transform:translateY(.22em);margin:0 -.06em}
-.brand small{display:block;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
-.top .sp{flex:1}
-.round{flex:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);display:grid;place-items:center;cursor:pointer;transition:transform .15s,border-color .15s,color .15s}
-.round:hover{color:var(--purple);border-color:var(--purple)}
-.round:active{transform:scale(.96)}
-.round svg{width:18px;height:18px}
+.brand small{display:block;font:var(--t-note)/1.4 var(--font-mono);color:var(--ink-2)}
+.back{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s-3);margin-bottom:var(--s-4);border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--panel);font-weight:500;text-decoration:none;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.back:hover{border-color:var(--purple);color:var(--purple)}
+.back:active{transform:translateY(1px)}
+.hero{display:grid;gap:var(--s-2);max-width:760px;margin-bottom:var(--s-6)}
+.hero h1{font-family:var(--font-tex);font-size:var(--t-title);line-height:1.1;overflow-wrap:anywhere}
+.hero h1 .psi{font-style:italic;color:var(--purple);font-size:var(--t-section);vertical-align:.18em;margin-left:.2em;white-space:nowrap}
+.hero p{color:var(--ink-2)}
+.hero .meta{font:var(--t-note)/1.4 var(--font-mono);color:var(--ink-2)}
 
-.hero{margin:0 0 28px;max-width:760px}
-.hero h1{font-family:var(--font-tex);font-weight:400;font-size:40px;line-height:1.1;margin:0 0 8px}
-.hero p{margin:0;color:var(--ink2);font-size:16px}
-.hero .meta{margin-top:10px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+/* progetti */
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:var(--s-4)}
+.proj{display:flex;flex-direction:column;gap:var(--s-3);min-width:0;padding:var(--s-4);border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line-2);text-decoration:none;transition:border-color .15s var(--ease)}
+.proj .ph{display:flex;align-items:center;gap:var(--s-3);min-width:0}
+.proj .lt{flex:none;width:48px;height:48px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--panel2);font:italic 400 var(--t-title-s)/1 var(--font-tex);color:var(--ink)}
+.proj .pn{min-width:0;flex:1}
+.proj h3,a.card h3{font-weight:500;font-size:var(--t-item);line-height:1.3;overflow-wrap:anywhere}
+.proj .pn span{display:block;margin-top:2px;font:var(--t-note)/1.4 var(--font-mono);color:var(--ink-3)}
+/* i capitoli sono un indice, non etichette da premere: numero sotto la lettera, nome sotto il titolo */
+.proj .chs{display:grid;gap:var(--s-1);color:var(--ink-2)}
+.proj .chs div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s-3);align-items:baseline}
+.proj .chs i{font:normal var(--t-note)/1.4 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink-3);text-align:center}
+.plab{margin:var(--s-6) 0 var(--s-3);font-size:var(--t-body);color:var(--ink-2)}
+.plab:first-child{margin-top:0}
+.proj.none{border-style:dashed}
+.proj.none .lt{color:var(--ink-3)}
+.proj.none p{color:var(--ink-2)}
+.proj.none p.mk-note{font-size:var(--t-note);line-height:1.4;color:var(--ink-3)}
+.mk{align-self:flex-start;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s-4);border-radius:var(--r-md);background:var(--btn);color:var(--btn-t);font-weight:500;text-decoration:none;box-shadow:inset 0 -3px 0 var(--key)}
+.mk:hover{background:var(--btn-h)}
+.mk:active{box-shadow:inset 0 -1px 0 var(--key)}
+.empty{color:var(--ink-2)}
 
-.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
-nav.chapters{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:12px 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
-nav.chapters .lab{font-size:12.5px;color:var(--muted);margin:0 0 8px 10px}
-.ch-item{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 10px;margin-bottom:2px;border:0;border-radius:10px;background:none;color:var(--ink2);font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+/* un progetto: capitoli a sinistra, simulazioni a destra */
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:var(--s-6);align-items:start}
+nav.chapters{position:sticky;top:var(--s-4);max-height:calc(100vh - 32px);overflow:auto;padding:var(--s-3) var(--s-2);background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-lg);scrollbar-width:thin}
+nav.chapters .lab{margin:0 0 var(--s-2) var(--s-2);font-size:var(--t-note);line-height:1.4;color:var(--ink-3)}
+.ch-item{position:relative;display:flex;align-items:baseline;gap:var(--s-2);width:100%;min-height:var(--tap);padding:7px var(--s-2);margin-bottom:2px;border:0;border-radius:var(--r-md);background:none;color:var(--ink-2);font:inherit;text-align:left;cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease)}
+@media (pointer:coarse){.ch-item{padding-block:11px}}
+.ch-item:focus-visible{outline-offset:-2px}
 .ch-item:hover{background:var(--panel2);color:var(--ink)}
-.ch-item .no{flex:none;width:22px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-.ch-item .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ch-item .n{flex:none;font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.ch-item.on{background:var(--purple-soft);color:var(--ink);font-weight:500}
-.ch-item.on .no{color:var(--purple)}
-.ch-proj{font-size:12px;color:var(--muted);margin:14px 0 4px 10px}
+.ch-item .no,.ch-item .n{flex:none;font:var(--t-note)/1.4 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.ch-item .no{width:20px;text-align:right}
+.ch-item .sym{flex:none;width:20px;text-align:right;font-family:var(--font-tex);font-size:var(--t-item);line-height:1;color:var(--purple)}
+.ch-item .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ch-item.on{background:var(--cream-2);color:var(--ink);font-weight:500}
+.ch-item.on :is(.no,.sym){color:inherit}
+.ch-item.on::before{content:"";position:absolute;left:-4px;top:50%;width:4px;height:16px;margin-top:-8px;background:repeating-linear-gradient(var(--accent) 0 4px,transparent 4px 6px)}
 
-/* telefono: i capitoli diventano un menu a tendina */
-.pick{display:none;position:sticky;top:0;z-index:5;padding:10px 0;margin:0 0 8px;background:linear-gradient(var(--bg) 70%,transparent)}
-.pick select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;color:var(--ink);background:var(--panel) no-repeat right 14px center/14px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a90b2' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  border:1px solid var(--line2);border-radius:8px;padding:10px 40px 10px 16px}
+section.ch+section.ch{margin-top:var(--s-6)}
+section.ch h2{display:flex;align-items:baseline;gap:var(--s-2);margin-bottom:var(--s-3);font-family:var(--font-tex);font-size:var(--t-section);line-height:1.25}
+section.ch h2 .no{flex:none;font:var(--t-body)/1 var(--font-mono);color:var(--ink-2)}
+section.ch h2 span+span{min-width:0;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:var(--s-3)}
+/* la scheda intera è il link */
+a.card{display:grid;grid-template:"s t" auto "s d" 1fr/var(--scope-w) minmax(0,1fr);column-gap:var(--s-4);row-gap:var(--s-1);min-width:0;padding:var(--s-4);border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line-2);text-decoration:none;transition:border-color .15s var(--ease)}
+a.card h3{grid-area:t}
+a.card p{grid-area:d;color:var(--ink-3)}
+a.card:hover,a.proj:hover{border-color:var(--purple)}
+a.card:active,a.proj:active{transform:translateY(1px)}
+/* schermo della scheda: misure intere (80×48 pixel da 2, 60×36 sul telefono), senza bordo che le rubi */
+.scope{grid-area:s;position:relative;width:var(--scope-w);height:var(--scope-h);overflow:hidden;border-radius:var(--r-sm);background:var(--panel2);display:grid;place-items:center}
+.scope canvas{display:block;image-rendering:pixelated}
 
-section.ch{margin-bottom:32px}
-section.ch h2{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;font-family:var(--font-tex);font-weight:400;font-size:24px;line-height:1.2}
-section.ch h2 .no{font-family:var(--font-mono);font-size:13px;color:var(--purple);min-width:22px}
-section.ch h2 small{font-family:var(--font-ui);font-size:13px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-a.card{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
-a.card:hover{border-color:var(--line2)}
-a.card:hover .go{color:var(--purple)}
-a.card:hover .ico{background:var(--purple-soft)}
-a.card:active{transform:scale(.99)}
-.ico{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);transition:background .15s}
-.ico svg{width:28px;height:28px;fill:none;stroke:var(--purple);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ico svg .a2{stroke:var(--accent)}
-.txt{min-width:0;flex:1}
-.tag{display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:var(--muted);margin-bottom:4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag i{font-style:normal;font-family:var(--font-mono);font-size:12px;color:var(--purple)}
-.txt b{display:block;font-weight:500;font-size:15.5px;line-height:1.35}
-.txt p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.go{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--ink2);font-weight:500;transition:color .15s}
-.empty{color:var(--muted);padding:24px 0}
-footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
-footer .sig{font-family:var(--font-tex);font-style:italic}
+/* finestra stretta: i capitoli diventano un menu a tendina, sempre in vista */
+.pick{display:none;position:sticky;top:0;z-index:5;padding:var(--s-2) 0;margin-bottom:var(--s-3);background:var(--bg)}
+.pick select{display:block;width:100%;height:44px;-webkit-appearance:none;appearance:none;font:inherit;font-size:var(--t-item);line-height:1.3;color:var(--ink);background:var(--panel) var(--caret) no-repeat right 14px center/16px;border:1px solid var(--line-2);border-radius:var(--r-md);padding:0 40px 0 var(--s-3);text-overflow:ellipsis;cursor:pointer}
+.pick select:focus-visible{outline-offset:-1px}
+
+footer{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-1) var(--s-3);margin-top:var(--s-7);padding:var(--s-4) 0;border-top:1px solid var(--line);font-size:var(--t-note);line-height:1.4;color:var(--ink-2)}
+footer .sig{font-family:var(--font-tex);font-style:italic;font-size:var(--t-body)}
 
 @media (max-width:860px){
-  .wrap{padding:16px 16px 40px}
+  html{scroll-padding-top:72px}   /* con Tab la scheda non finisce sotto la tendina */
+  .wrap{padding:var(--s-4) var(--s-4) var(--s-6)}
   .layout{grid-template-columns:minmax(0,1fr);gap:0}
   nav.chapters{display:none}
   .pick{display:block}
-  .hero h1{font-size:30px}
+  .hero{margin-bottom:var(--s-5)}
+  .hero h1{font-size:var(--t-title-s);line-height:1.15}
   .brand .dens{display:none}
-  .hero h1 .psi{white-space:nowrap}
-  .hero p{font-size:15px}
-  section.ch h2{font-size:21px}
-  .cards{grid-template-columns:minmax(0,1fr)}
 }
-
-/* progetti: prima schermata, come la home di MILKeX */
-.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.proj{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit;min-width:0;transition:border-color .15s,transform .15s}
-a.proj:hover{border-color:var(--purple)}
-a.proj:active{transform:scale(.99)}
-.proj .ph{display:flex;align-items:center;gap:14px;min-width:0}
-.proj .lt{flex:none;width:52px;height:52px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-family:var(--font-tex);font-size:26px;color:var(--accent)}
-.proj .pn{min-width:0;flex:1}
-.proj .pn b{display:block;font-weight:500;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
-.proj .pn span{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
-.proj .chs{display:flex;flex-wrap:wrap;gap:6px}
-.proj .chs span{font-size:12.5px;padding:3px 10px;border-radius:8px;background:var(--purple-soft);color:var(--ink2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.proj .go{margin-top:auto}
-.proj.none{border-style:dashed;border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
-.proj.none .lt{color:var(--muted)}
-.proj.none p{margin:0;color:var(--ink2);font-size:14px}
-.mk{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;background:#b8511a;color:#fffcf6;font-weight:500;font-size:14px;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(29,23,38,.22)}
-:root[data-theme="dark"] .mk{background:var(--accent);color:#1d1222}
-.mk:hover{filter:brightness(1.05)}
-.proj.none p.mk-note{font-size:12.5px;color:var(--muted);margin:-6px 0 0}
-.plab{font-size:13px;color:var(--muted);margin:28px 0 12px}
-.plab:first-child{margin-top:0}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;margin-bottom:14px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-size:14px;text-decoration:none}
-.back:hover{border-color:var(--purple);color:var(--purple)}
-.back[hidden],#home[hidden],#layout[hidden]{display:none}
-@media (max-width:860px){.projs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  :root{--scope-w:120px;--scope-h:72px}
+  a.card{grid-template:"s t" auto "d d" auto/var(--scope-w) minmax(0,1fr);column-gap:var(--s-3);row-gap:var(--s-2);padding:var(--s-3)}
+  a.card h3{align-self:center}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.ch-item{position:relative}.ch-item.on{background:var(--cream2)}.ch-item.on::before{content:"";position:absolute;left:-4px;top:50%;width:4px;height:16px;margin-top:-8px;background:repeating-linear-gradient(var(--accent) 0 4px,transparent 4px 6px)}
-.proj .chs span{border-radius:4px;background:var(--panel2);border:1px solid var(--line)}a.card:hover,a.proj:hover{background:var(--panel2)}
-.milkbg{position:fixed;left:0;top:0;z-index:0;pointer-events:none;image-rendering:pixelated}.wrap{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -153,7 +148,7 @@ a.proj:active{transform:scale(.99)}
   </header>
   <a class="back" id="back" href="#" hidden>← Tutti i progetti</a>
   <div class="hero">
-    <h1 id="htitle">Simulazioni interattive <span class="psi">|ψ(t)⟩</span></h1>
+    <h1 id="htitle" tabindex="-1">Simulazioni interattive <span class="psi">|ψ(t)⟩</span></h1>
     <p id="hsub">Da usare nel browser per vedere e toccare con mano gli argomenti degli appunti. Scegli un capitolo oppure scorri l'elenco.</p>
     <div class="meta" id="meta"></div>
   </div>
@@ -170,7 +165,7 @@ a.proj:active{transform:scale(.99)}
 <script>
 "use strict";
 const DATA = [{"path": "quantum/buca-infinita.html", "title": "Particella in una buca di potenziale infinita", "project": "Quantum", "section": "Problemi unidimensionali", "time": 1794958828.769867, "desc": "Lancia un pacchetto d'onda contro le pareti, componi una sovrapposizione degli autostati ψⱼ e guarda evolvere |ψ(x,t)|²: il pacchetto rimbalza, si sparpaglia e si ricompone al tempo di rinascita Tᵣᵢᵥ = 2πħ/E₁.", "order": 5196, "icon": "buca"}, {"path": "quantum/misura-qbit.html", "title": "Misurare un qubit: probabilità, collasso e indeterminazione", "project": "Quantum", "section": "Stati, operatori e misure", "time": 1794958828.769867, "desc": "Prepara lo stato |ψ⟩ = a₊|+⟩+a₋|-⟩ e misuralo: con tante copie le frequenze tendono a P± = |a±|², con una sola misura lo stato collassa. Vedrai anche perché la fase relativa conta solo in un'altra base e il principio di indeterminazione tra due osservabili che non commutano.", "order": 488, "icon": "misura"}, {"path": "quantum/sfera-di-bloch.html", "title": "Sfera di Bloch: stati puri, miscele e porte quantistiche", "project": "Quantum", "section": "Informazione quantistica", "time": 1794958828.7703671, "desc": "Muovi il vettore p della matrice densità ρ = ½(+p·σ) dalla superficie (stati puri) all'interno (miscele), applica le porte quantistiche X, Y, Z, H e ricostruisci lo stato misurando σ₁,σ₂,σ₃ su N copie.", "order": 1574, "icon": "bloch"}, {"path": "quantum/pacchetto-onde.html", "title": "Particelle e gruppi d'onde: velocità di fase e di gruppo", "project": "Quantum", "section": "Particelle e onde", "time": 1794960918.4859602, "desc": "Costruisci un pacchetto sommando onde monocromatiche e guarda le creste correre con la velocità di fase vφ = ω/k mentre il pacchetto avanza con la velocità di gruppo vg = dω/dk, la stessa della particella classica.", "order": 297, "icon": "pacchetto"}, {"path": "quantum/posizione-impulso.html", "title": "Posizione e impulso: la trasformata di Fourier", "project": "Quantum", "section": "Postulati, posizione e impulso", "time": 1794960924.908764, "desc": "Disegna a mano una funzione d'onda ψ(x) e vedi subito la sua distribuzione di impulsi ψ̃(p); trasla e spingi il pacchetto e verifica ΔxΔp ≥ ħ/2.", "order": 2091, "icon": "fourier"}, {"path": "quantum/evoluzione-pacchetto.html", "title": "Evoluzione temporale di un pacchetto: particella libera e forza costante", "project": "Quantum", "section": "Evoluzione temporale", "time": 1794960931.5488722, "desc": "L'equazione di Schrödinger risolta in tempo reale per un pacchetto gaussiano libero o sotto una forza costante: il valor medio segue la traiettoria classica (teorema di Ehrenfest) mentre il pacchetto si allarga.", "order": 3005, "icon": "evoluzione"}, {"path": "quantum/effetto-tunnel.html", "title": "Gradino e barriera di potenziale: riflessione, trasmissione ed effetto tunnel", "project": "Quantum", "section": "Problemi unidimensionali", "time": 1794960938.4023492, "desc": "Lancia un pacchetto d'onda contro una barriera, un gradino o una buca e misura le probabilità di riflessione e trasmissione, confrontandole con il coefficiente T(E): effetto tunnel e risonanze.", "order": 5196, "icon": "tunnel"}, {"path": "quantum/oscillatore-armonico.html", "title": "Oscillatore armonico: autostati, stati coerenti e operatori a, a†", "project": "Quantum", "section": "L'oscillatore armonico", "time": 1794960945.3752143, "desc": "Confronta gli autostati |n⟩, fermi, con gli stati coerenti |α⟩, che oscillano come una molla classica, nello spazio delle posizioni e in quello delle fasi; applica a e a† con un clic.", "order": 6821, "icon": "oscillatore"}, {"path": "quantum/scatola-2d.html", "title": "Particella in una scatola 2D: separazione delle variabili e degenerazione", "project": "Quantum", "section": "Sistemi in più dimensioni", "time": 1794960952.656874, "desc": "Componi stati ψn_1n_2(x,y) = ψn_1(x)ψn_2(y) in una scatola rettangolare: guarda le degenerazioni del quadrato e come si rompono allungando la scatola.", "order": 7918, "icon": "scatola"}, {"path": "quantum/momento-angolare.html", "title": "Momento angolare: armoniche sferiche e modello vettoriale", "project": "Quantum", "section": "Il momento angolare", "time": 1794960959.1876357, "desc": "Ruota in 3D le armoniche sferiche Yℓᵐ (forma complessa e orbitali reali) e guarda il vettore L precedere sul cono con |L| = ħ√(ℓ(ℓ+1)) e Lz = mħ.", "order": 8797, "icon": "momento"}, {"path": "quantum/potenziale-efficace.html", "title": "Problemi a simmetria centrale: potenziale efficace e degenerazioni", "project": "Quantum", "section": "Problemi a simmetria centrale", "time": 1794960965.777845, "desc": "L'equazione radiale con il potenziale efficace, risolta numericamente per ℓ = 0,,3: confronta gli spettri del potenziale coulombiano, dell'oscillatore isotropo e della buca sferica e le loro degenerazioni.", "order": 10171, "icon": "radiale"}, {"path": "quantum/atomo-idrogeno.html", "title": "Atomo di idrogeno: orbitali, distribuzione radiale e righe spettrali", "project": "Quantum", "section": "L'atomo di idrogeno", "time": 1794960972.313975, "desc": "Esplora gli orbitali ψnℓm, la distribuzione radiale r²Rnℓ² e lo spettro: clicca due livelli per vedere il fotone emesso, con la sua lunghezza d'onda e il suo colore.", "order": 10952, "icon": "atomo"}, {"path": "quantum/aharonov-bohm.html", "title": "Effetto Aharonov–Bohm ed effetto Zeeman", "project": "Quantum", "section": "Particella carica in campo elettromagnetico", "time": 1794960979.3031976, "desc": "Le frange di due fenditure si spostano quando cambia il flusso Φ di un solenoide che le particelle non attraversano mai: la fase qΦ/ħc. Con i livelli su un anello e lo Zeeman normale.", "order": 12377, "icon": "fenditure"}, {"path": "quantum/stern-gerlach.html", "title": "Stern–Gerlach in sequenza: misure di spin ½", "project": "Quantum", "section": "Spin", "time": 1794960986.4004807, "desc": "Monta in fila fino a tre apparati di Stern–Gerlach orientati come vuoi, blocca un fascio e conta gli atomi: vedrai come ogni misura prepara lo stato e cancella le informazioni precedenti.", "order": 13105, "icon": "spin"}];
-const ICONS = {"onda": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12c2 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6\"/></svg>", "pacchetto": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 16h20\"/><path class=\"a2\" d=\"M3 16c3 0 4-1 5-4s2-8 4-8 3 5 4 8 2 4 5 4\"/><path d=\"M8 12c1 2 2 3 4 3s3-1 4-3\"/></svg>", "fourier": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 10h9M13 20h9\"/><path d=\"M3 10c1.5 0 2-6 3.5-6S8 10 10 10\"/><path class=\"a2\" d=\"M14 20c2 0 2.5-3 4-3s2 3 4 3\"/><path d=\"M12 6l0 12M10.5 16l1.5 2 1.5-2\"/></svg>", "buca": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 3v18h16V3\"/><path class=\"a2\" d=\"M4 13c4-9 12-9 16 0\"/><path d=\"M4 13h16\" opacity=\".4\"/></svg>", "misura": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 17a8 8 0 0 1 16 0\"/><path class=\"a2\" d=\"M12 17l4-6\"/><circle cx=\"12\" cy=\"17\" r=\"1.4\"/><path d=\"M6 21h3M15 21h3\"/></svg>", "bloch": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"3\"/><path class=\"a2\" d=\"M12 12l4-6\"/><circle class=\"a2\" cx=\"16\" cy=\"6\" r=\"1.2\"/></svg>", "evoluzione": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 19h20\"/><path d=\"M3 19c2 0 3-8 5-8s3 8 5 8\"/><path class=\"a2\" d=\"M11 19c2 0 3-5 5-5s3 5 5 5\"/><path d=\"M15 5l3 3-3 3M6 8h12\"/></svg>", "tunnel": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 18h20\"/><rect x=\"10\" y=\"6\" width=\"4\" height=\"12\"/><path class=\"a2\" d=\"M2 13c1.5 0 2-4 3.5-4S7 13 8.5 13M15.5 15c1 0 1.3-2 2.3-2s1.3 2 2.3 2\"/></svg>", "oscillatore": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4c2 10 5 15 8 15s6-5 8-15\"/><path class=\"a2\" d=\"M7 15h10M6 11h12M5 7h14\"/></svg>", "scatola": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\"/><path class=\"a2\" d=\"M12 3v18M3 12h18\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.6\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.6\"/></svg>", "momento": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"7\" rx=\"7\" ry=\"2.4\"/><path d=\"M12 21L5 7M12 21l7-14\"/><path class=\"a2\" d=\"M12 21l4-14.3\"/><path d=\"M12 3v18\" opacity=\".5\"/></svg>", "radiale": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 3v18h18\"/><path class=\"a2\" d=\"M5 4c1 9 3 11 6 11s6-2 9-2\"/><path d=\"M6 17h13\" opacity=\".5\"/></svg>", "atomo": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1.8\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse class=\"a2\" cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/></svg>", "fenditure": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 2v5M9 10v4M9 17v5\"/><circle class=\"a2\" cx=\"14\" cy=\"12\" r=\"2\"/><path d=\"M2 12h3M20 4v16\" /><path d=\"M20 8c-1 0-1 1.5-2 1.5M20 12h-2M20 16c-1 0-1-1.5-2-1.5\" opacity=\".6\"/></svg>", "spin": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h4\"/><rect x=\"7\" y=\"8\" width=\"5\" height=\"8\" rx=\"1\"/><path class=\"a2\" d=\"M12 12l9-6M12 12l9 6\"/><circle cx=\"21\" cy=\"6\" r=\"1\"/><circle cx=\"21\" cy=\"18\" r=\"1\"/></svg>"};
+const ICONS = {"onda": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12c2 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6\"/></svg>", "pacchetto": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 16h20\"/><path class=\"a2\" d=\"M3 16c3 0 4-1 5-4s2-8 4-8 3 5 4 8 2 4 5 4\"/><path d=\"M8 12c1 2 2 3 4 3s3-1 4-3\"/></svg>", "fourier": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 10h9M13 20h9\"/><path d=\"M3 10c1.5 0 2-6 3.5-6S8 10 10 10\"/><path class=\"a2\" d=\"M14 20c2 0 2.5-3 4-3s2 3 4 3\"/><path d=\"M12 6l0 12M10.5 16l1.5 2 1.5-2\"/></svg>", "buca": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 3v18h16V3\"/><path class=\"a2\" d=\"M4 13c4-9 12-9 16 0\"/><path d=\"M4 13h16\" opacity=\".4\"/></svg>", "misura": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 17a8 8 0 0 1 16 0\"/><path class=\"a2\" d=\"M12 17l4-6\"/><circle cx=\"12\" cy=\"17\" r=\"1.4\"/><path d=\"M6 21h3M15 21h3\"/></svg>", "bloch": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"3\"/><path class=\"a2\" d=\"M12 12l4-6\"/><circle class=\"a2\" cx=\"16\" cy=\"6\" r=\"1.2\"/></svg>", "evoluzione": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 19h20\"/><path d=\"M3 19c2 0 3-8 5-8s3 8 5 8\"/><path class=\"a2\" d=\"M11 19c2 0 3-5 5-5s3 5 5 5\"/><path d=\"M15 5l3 3-3 3M6 8h12\"/></svg>", "tunnel": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 18h20\"/><rect x=\"10\" y=\"6\" width=\"4\" height=\"12\"/><path class=\"a2\" d=\"M2 13c1.5 0 2-4 3.5-4S7 13 8.5 13M15.5 15c1 0 1.3-2 2.3-2s1.3 2 2.3 2\"/></svg>", "oscillatore": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4c2 10 5 15 8 15s6-5 8-15\"/><path class=\"a2\" d=\"M7 15h10M6 11h12M5 7h14\"/></svg>", "scatola": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\"/><path class=\"a2\" d=\"M12 3v18M3 12h18\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.6\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.6\"/></svg>", "momento": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"7\" rx=\"7\" ry=\"2.4\"/><path d=\"M12 21L5 7M12 21l7-14\"/><path class=\"a2\" d=\"M12 21l4-14.3\"/><path d=\"M12 3v18\" opacity=\".5\"/></svg>", "radiale": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 3v18h18\"/><path class=\"a2\" d=\"M5 4c1 9 3 11 6 11s6-2 9-2\"/><path d=\"M6 17h13\" opacity=\".5\"/></svg>", "atomo": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1.8\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse class=\"a2\" cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/></svg>", "fenditure": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 2v5M9 10v4M9 17v5\"/><circle class=\"a2\" cx=\"14\" cy=\"12\" r=\"2\"/><path d=\"M2 12h3M20 4v16\" /><path d=\"M20 8c-1 0-1 1.5-2 1.5M20 12h-2M20 16c-1 0-1-1.5-2-1.5\" opacity=\".6\"/></svg>", "spin": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h4\"/><rect x=\"7\" y=\"8\" width=\"5\" height=\"8\" rx=\"1\"/><path class=\"a2\" d=\"M12 12l9-6M12 12l9 6\"/><circle cx=\"21\" cy=\"6\" r=\"1\"/><circle cx=\"21\" cy=\"18\" r=\"1\"/></svg>"};   // le icone a linea servono alle pagine delle simulazioni; qui al loro posto ci sono gli schermi (FIG)
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const $ = id => document.getElementById(id);
 
@@ -184,7 +179,7 @@ const projects = [...projOf.values()].filter(p => p.sims.length);
 const T = p => (projOf.get(p) || {}).title || p;
 const ord = (a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.time - b.time;
 
-let proj = "", current = "", chapters = [];
+let proj = "", current = "", chapters = [], drawn = null;
 function readHash() {
   const [p, c] = location.hash.slice(1).split("/").map(x => { try { return decodeURIComponent(x || ""); } catch (e) { return ""; } });
   proj = projOf.has(p) && projOf.get(p).sims.length ? p : "";
@@ -202,13 +197,16 @@ const hashOf = (p, c) => p ? "#" + encodeURIComponent(p) + (c ? "/" + encodeURIC
 function go(p, c) { history.pushState(null, "", hashOf(p, c)); render(true); }
 addEventListener("popstate", () => render(true));
 
+// clic con Ctrl, Maiusc o ⌘: lo gestisce il browser (nuova scheda o finestra)
+const plain = e => !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey);
+
 function render(anim) {
   const was = proj;
   readHash();
   const swap = () => {
     $("back").hidden = !proj; $("home").hidden = !!proj; $("layout").hidden = !proj;
     if (!proj) home(); else { titles(); nav(); list(); }
-    if (was !== proj) scrollTo({ top: 0 });
+    if (was !== proj) { scrollTo({ top: 0 }); if (anim) $("htitle").focus({ preventScroll: true }); }   // il focus riparte dal titolo della nuova schermata
   };
   if (anim && was !== proj && window.MX && MX.swap) MX.swap(swap); else swap();
 }
@@ -226,31 +224,31 @@ function home() {
   const without = projects.filter(p => !p.sims.length).sort((a, b) => a.name.localeCompare(b.name));
   const tot = DATA.length;
   $("htitle").innerHTML = 'Simulazioni interattive <span class="psi">|ψ(t)⟩</span>';
-  $("hsub").textContent = "Da usare nel browser per vedere e toccare con mano gli argomenti degli appunti. Scegli un progetto.";
+  $("hsub").textContent = "Da usare nel browser per vedere e toccare con mano gli argomenti degli appunti." + (projects.length ? " Scegli un progetto." : "");
   $("meta").textContent = `N = ${tot} ${tot === 1 ? "simulazione" : "simulazioni"} · ${withS.length} ${withS.length === 1 ? "progetto" : "progetti"} con simulazioni`;
   document.title = "Simulazioni MILKeX";
   const box = $("home"); box.replaceChildren();
   const letter = p => esc(((p.title || p.name).replace(/^Appunti( di)? /i, "").trim().charAt(0) || "?").toUpperCase());
   if (withS.length) {
-    box.append(h("div", { class: "plab" }, "Progetti con simulazioni"));
+    if (without.length) box.append(h("h2", { class: "plab" }, "Progetti con simulazioni"));
     const g = h("div", { class: "projs" });
     for (const p of withS) {
-      const chs = [...new Set([...p.sims].sort(ord).map(s => s.section || "Altro"))];
+      const chs = [...new Set([...p.sims].sort(ord).map(s => s.section || "Altro"))], shown = chs.length > 5 ? 4 : chs.length;
       const a = h("a", { class: "proj", href: hashOf(p.name) });
-      a.onclick = e => { e.preventDefault(); go(p.name, ""); };
-      a.innerHTML = `<div class="ph"><div class="lt">${letter(p)}</div><div class="pn"><b>${esc(p.title || p.name)}</b><span>${p.sims.length} ${p.sims.length === 1 ? "simulazione" : "simulazioni"} · ${chs.length} ${chs.length === 1 ? "capitolo" : "capitoli"}</span></div></div>` +
-        `<div class="chs">${chs.slice(0, 4).map(c => `<span>${esc(c)}</span>`).join("")}${chs.length > 4 ? `<span>+${chs.length - 4}</span>` : ""}</div><span class="go">Apri le simulazioni →</span>`;
+      a.onclick = e => { if (plain(e)) { e.preventDefault(); go(p.name, ""); } };
+      a.innerHTML = `<div class="ph"><div class="lt" aria-hidden="true">${letter(p)}</div><div class="pn"><h3>${esc(p.title || p.name)}</h3><span>${p.sims.length} ${p.sims.length === 1 ? "simulazione" : "simulazioni"} · ${chs.length} ${chs.length === 1 ? "capitolo" : "capitoli"}</span></div></div>` +
+        `<div class="chs">${chs.slice(0, shown).map((c, i) => `<div><i>${i + 1}</i><span>${esc(c)}</span></div>`).join("")}${chs.length > shown ? `<div><i>…</i><span>e altri ${chs.length - shown}</span></div>` : ""}</div>`;
       g.append(a);
     }
     box.append(g);
   }
   if (without.length) {
-    box.append(h("div", { class: "plab" }, "Ancora senza simulazioni"));
+    box.append(h("h2", { class: "plab" }, "Ancora senza simulazioni"));
     const g = h("div", { class: "projs" });
     for (const p of without) {
       const url = MILKEX + "/simulazioni" + (p.id ? "?project=" + encodeURIComponent(p.id) : "");
       const d = h("div", { class: "proj none" });
-      d.innerHTML = `<div class="ph"><div class="lt">${letter(p)}</div><div class="pn"><b>${esc(p.name)}</b><span>∅ nessuna simulazione</span></div></div>` +
+      d.innerHTML = `<div class="ph"><div class="lt">${letter(p)}</div><div class="pn"><h3>${esc(p.name)}</h3><span>∅ nessuna simulazione</span></div></div>` +
         `<p>Scegli una sezione degli appunti e Claude ne fa una simulazione da toccare con mano.</p>` +
         `<a class="mk" href="${url}" target="_blank" rel="noopener">Crea una simulazione in MILKeX</a><p class="mk-note">Si apre in MILKeX, sul computer dove è installato.</p>`;
       g.append(d);
@@ -260,22 +258,30 @@ function home() {
   if (!projects.length) box.append(h("p", { class: "empty" }, "Nessun progetto per ora: lo spazio delle simulazioni è {∅}."));
 }
 
+const calm = () => document.documentElement.classList.contains("noanim") || matchMedia("(prefers-reduced-motion: reduce)").matches;
 function select(k) {
   history.replaceState(null, "", hashOf(proj, k));
   current = k; nav(); list();
-  if (window.innerWidth > 860) window.scrollTo({ top: Math.min(window.scrollY, $("layout").offsetTop - 16), behavior: "smooth" });
+  scrollTo({ top: Math.min(scrollY, $("layout").offsetTop - 16), behavior: calm() ? "auto" : "smooth" });
 }
+// l'elenco dei capitoli si costruisce una volta per progetto; poi cambia solo la voce attiva, così il focus resta dov'è
 function nav() {
-  const n = projOf.get(proj).sims.length;
-  const box = $("nav"), items = [h("div", { class: "lab" }, "Capitoli")];
-  items.push(item("", "∀", "Tutti i capitoli", n, "∀ s ∈ simulazioni"));
-  for (const c of chapters) items.push(item(c.key, c.no, c.name, c.items.length));
-  box.replaceChildren(...items);
-  const sel = $("pick");
-  sel.innerHTML = `<option value="">Tutti i capitoli (${n})</option>` + chapters.map(c =>
-    `<option value="${esc(c.key)}">${c.no}. ${esc(c.name)} (${c.items.length})</option>`).join("");
+  const box = $("nav"), sel = $("pick");
+  if (drawn !== proj) {
+    drawn = proj;
+    const n = projOf.get(proj).sims.length;
+    box.replaceChildren(h("div", { class: "lab" }, "Capitoli"), item("", "∀", "Tutti i capitoli", n, "∀ s ∈ simulazioni"),
+      ...chapters.map(c => item(c.key, c.no, c.name, c.items.length)));
+    box.scrollTop = 0;
+    sel.innerHTML = `<option value="">Tutti i capitoli (${n})</option>` + chapters.map(c =>
+      `<option value="${esc(c.key)}">${c.no}. ${esc(c.name)} (${c.items.length})</option>`).join("");
+    sel.onchange = () => select(sel.value);
+  }
+  for (const b of box.querySelectorAll(".ch-item")) {
+    const on = b.dataset.key === current;
+    b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current");
+  }
   sel.value = current;
-  sel.onchange = () => select(sel.value);
 }
 function h(tag, attrs, ...kids) {
   const e = document.createElement(tag);
@@ -283,28 +289,229 @@ function h(tag, attrs, ...kids) {
   e.append(...kids); return e;
 }
 function item(key, no, name, count, formula) {
-  const b = h("button", { type: "button", class: "ch-item" + (key === current ? " on" : ""), title: formula || name, onclick: () => select(key) },
-    h("span", { class: key ? "no" : "sym" }, String(no)), h("span", { class: "t" }, name), h("span", { class: "n" }, String(count)));
-  if (key === current) b.setAttribute("aria-current", "true");
+  const b = h("button", { type: "button", class: "ch-item", "data-key": key, onclick: () => select(key) },
+    h("span", { class: key ? "no" : "sym", "aria-hidden": "true" }, String(no)), h("span", { class: "t" }, name), h("span", { class: "n" }, String(count)));
+  if (formula) b.title = formula;
   return b;
 }
-function card(s, c) {
-  const a = document.createElement("a"); a.className = "card"; a.href = s.path;
-  const tag = c ? `<span class="tag"><i>${c.no}</i>${esc(c.name)}</span>` : "";
-  a.innerHTML = `<div class="ico">${ICONS[s.icon] || ICONS.onda || ""}</div><div class="txt">${tag}<b>${esc(s.title)}</b>${s.desc ? `<p>${esc(s.desc)}</p>` : ""}<span class="go">Apri la simulazione →</span></div>`;
+// ---- gli schermi delle schede: ogni simulazione ha in miniatura il suo fenomeno, calcolato dalla formula scritta sopra la figura.
+// Arancione dove ψ > 0, viola dove ψ < 0, come nell'orbitale di sfondo; assi e potenziali sono neutri. Unità ħ = m = 1, t in secondi dello schermo.
+// Fermi a t0; si muovono solo con il mouse sopra o con il focus da tastiera, e il moto è quello della fisica: per uno stato stazionario è la fase e^(−iEt).
+const { sin, cos, exp, sqrt, abs, PI, hypot, floor, round, sinh, cosh, sign, min, max, atan2 } = Math;
+// toni dal più vicino al fondo al più lontano: A arancione, V viola, N neutri
+const TONI = {
+  light: { A: ["#f2a774", "#db6a2c", "#a84b17"], V: ["#b59cf0", "#7a4fd0", "#5534a0"], N: ["#d9cfc0", "#8d8597", "#4a4357"] },
+  dark: { A: ["#8a4f36", "#f2914f", "#ffc9a3"], V: ["#5b4696", "#a184ec", "#d6c8fb"], N: ["#3f3559", "#7f759a", "#c9c0dc"] } };
+const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(b => (b + .5) / 16), bay = (x, y) => B4[(y & 3) << 2 | x & 3];
+const mod = (a, b) => (a % b + b) % b;
+
+// le funzioni d'onda, separate dal disegno
+const Q = {
+  // pacchetto libero: ψ = (1+iT)^(−½) exp[−(x−k₀t)²/4σ²(1+iT) + i(k₀x − k₀²t/2)], T = t/2σ². Quindi σ(t) = σ√(1+T²)
+  packet(x, t, s = 5.5, k = .62) {
+    const T = t / (2 * s * s), q = 1 + T * T, u = x - k * t, e = -u * u / (4 * s * s * q), f = -e * T + k * x - k * k * t / 2 - Math.atan(T) / 2, a = q ** -.25 * exp(e);
+    return [a * cos(f), a * sin(f), a];
+  },
+  // barriera larga a, E < V₀: e^(ikx) + r e^(−ikx) | esponenziali reali con κ | t e^(ik(x−a)); t = 2ikκ / [(k²−κ²) sinh κa + 2ikκ cosh κa]
+  tunnel(k, q, a) {
+    const s = sinh(q * a), A = (k * k - q * q) * s, B = 2 * k * q * cosh(q * a), n = A * A + B * B, tr = 2 * k * q * B / n, ti = 2 * k * q * A / n;
+    const c0 = cosh(q * a), s0 = -k / q * s, rr = tr * c0 - ti * s0 - 1, ri = ti * c0 + tr * s0;   // continuità in 0: 1 + r = ψ(0)
+    const f = x => {
+      if (x < 0) return [cos(k * x) * (1 + rr) + sin(k * x) * ri, sin(k * x) * (1 - rr) + cos(k * x) * ri];
+      const c = x < a ? cosh(q * (x - a)) : cos(k * (x - a)), d = x < a ? k / q * sinh(q * (x - a)) : sin(k * (x - a));
+      return [tr * c - ti * d, ti * c + tr * d];
+    };
+    f.R = rr * rr + ri * ri; f.T = tr * tr + ti * ti; return f;
+  },
+  // buca larga 1, stati 1 e 2 in parti uguali: |ψ|² = sin²πx + sin²2πx + 2 sinπx sin2πx cos ωt,  ⟨x⟩ = ½ − (16/9π²) cos ωt
+  duo: (x, wt) => { const a = sin(PI * x), b = sin(2 * PI * x); return a * a + b * b + 2 * a * b * cos(wt); },
+  duoX: wt => .5 - 16 / (9 * PI * PI) * cos(wt),
+  u31: r => r * r * (6 - r) * exp(-r / 3),                         // idrogeno 3p: r R₃₁(r), un nodo in r = 6 a₀
+  veff: r => -1 / r + 1 / (r * r),                                 // potenziale efficace, l = 1: −1/r + l(l+1)/2r²
+  r42: r => r * r * (1 - r / 12) * exp(-r / 4),                    // idrogeno 4d: R₄₂(r), un nodo in r = 12 a₀
+  y32: (z, s2) => s2 * z * 2.598,                                  // |Y₃²| ∝ sin²θ cosθ, diviso per il suo massimo
+  coin: i => { const v = sin(i * 127.1 + 11.7) * 43758.5453; return v - floor(v); }   // sorteggio ripetibile per misure e spin
+};
+
+const FIG = {
+  // onda piana nel piano: Re e^(i(k·r − ωt)). I fronti sono perpendicolari a k (la freccia) e avanzano nel suo verso
+  onda: { t0: .2, draw({ W, H, box, ln, tone, c }, t) {
+    const k = 2 * PI / (H * .46), a = .5, X = W / 2, m = H / 2, l = H * .3, u = cos(a), v = -sin(a), x = round(X + l * u), y = round(m + l * v), n = round(H * .13);
+    for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) tone(i, j, .62 * cos(k * ((i - X) * u + (j - m) * v) - 3 * t), 2);
+    for (const [w, q] of [[4, 0], [2, 3]]) { const o = w >> 1, z = q ? c.N[q - 1] : 0;   // la freccia, con il suo margine
+      for (const [A, B] of [[x, y], [x - n, y - (n >> 3)], [x - (n >> 1), y + n]]) for (let i = 0, L = A === x ? 2 * l : n; i <= L; i++) A === x ? box(X - l * u + (x - X + l * u) * i / L - o, m - l * v + (y - m + l * v) * i / L - o, w, w, z) : box(x + (A - x) * i / L - o, y + (B - y) * i / L - o, w, w, z); }
+  } },
+  // Q.packet: Re ψ con il suo inviluppo ±|ψ|; il contorno neutro è l'inviluppo di partenza, più stretto e più alto
+  pacchetto: { t0: 2.3, draw({ W, H, area, dots, c }, t) {
+    const m = H >> 1, A = H * .45, s = 80 / W, x0 = 16, T = mod(t, 6.4) * 26, q = x => Q.packet(x * s - x0, T);
+    for (const v of [-1, 1]) dots(0, W, x => { const a = Q.packet(x * s - x0, 0)[2]; return a > .04 ? m - v * a * A : NaN; }, c.N[1]);
+    area(0, W, m, x => q(x)[0] * A);
+    for (const v of [-1, 1]) dots(0, W, x => { const a = q(x)[2]; return a > .04 ? m - v * a * A : NaN; }, c.N[2]);
+  } },
+  // sintesi di Fourier: sopra le onde cₙ cos(kₙx − ωₙt) con kₙ = 2πn/L e ωₙ = kₙ²/2, sotto la loro somma. Il pacchetto è dove le fasi coincidono
+  fourier: { t0: 0, draw({ W, H, area, wave, ln, c }, t) {
+    const n = [3, 4, 5, 6], g = [.6, 1, 1, .6], p = H * .122, m = round(H * .74), f = (j, x) => cos(2 * PI * n[j] * (x + .5 - W / 2) / W - .045 * n[j] * n[j] * t) * g[j];
+    n.forEach((_, j) => wave(0, W, x => 4 + j * p - f(j, x) * p * .36, c.V[1]));
+    ln(0, m, W - 1, m, c.N[0]);
+    area(0, W, m, x => n.reduce((a, _, j) => a + f(j, x), 0) / 3.2 * H * .23);
+  } },
+  // buca infinita: ψₙ = √(2/L) sin(nπx/L) disegnata alla quota Eₙ ∝ n², n = 1, 2, 3; ognuna oscilla con la sua fase, cos(Eₙt)
+  buca: { t0: 0, draw({ W, H, box, area, ln, c }, t) {
+    const l = round(W * .16), r = W - 1 - l, L = r - l, b = H - 3, u = (b - H * .16) / 9, A = H * .1;
+    for (const n of [1, 2, 3]) { const y = round(b - u * n * n); ln(l, y, r, y, c.N[0]); area(l, r + 1, y, x => A * sin(n * PI * (x - l) / L) * cos(.55 * n * n * t)); }
+    box(l - 2, 1, 2, b, c.N[1]); box(r + 1, 1, 2, b, c.N[1]); box(l - 2, b + 1, r - l + 5, 2, c.N[1]);
+  } },
+  // misure di cos(π/6)|0⟩ + sin(π/6)|1⟩: ogni quadretto è un esito, estratto con P(0) = 3/4 e P(1) = 1/4. Il tratteggio è il numero atteso N·P
+  misura: { t0: 0, draw({ W, H, box, ln, c, ket }, t) {
+    const p = H > 42 ? 4 : 3, q = p - 1, N = 52, k = t ? mod(7 * t, N + 8) : N, n = min(N, floor(k)), b = H - 9, ct = [0, 0], C = [round(W * .3), round(W * .7)], w = 5 * p - 1;
+    const at = (o, i) => [C[o] - (w >> 1) + i % 5 * p, b - p * (1 + floor(i / 5))];
+    for (let i = 0; i <= n && i < N; i++) {
+      const o = Q.coin(i) < .75 ? 0 : 1, [x, y] = at(o, ct[o]), v = i < n ? 1 : k - n;
+      if (i < n || v < 1) box(x, round(-q + (y + q) * v * v), q, q, (o ? c.V : c.A)[1]);
+      if (i < n) ct[o]++;
+    }
+    for (const o of [0, 1]) { const y = round(b - n * (o ? .25 : .75) / 5 * p) - 1; ln(C[o] - (w >> 1) - 3, b, C[o] + (w >> 1) + 3, b, c.N[1]); if (n) for (let x = -(w >> 1) - 4; x <= (w >> 1) + 4; x += 2) box(C[o] + x, y, 1, 1, c.N[2]); ket(C[o] - 4, b + 3, o); }
+  } },
+  // spin in un campo lungo z: ⟨σ⟩ = (sinθ cos ωt, sinθ sin ωt, cosθ), la precessione di Larmor sulla sfera di Bloch
+  bloch: { t0: .55, draw({ W, H, put, ln, box, c }, t) {
+    const m = H >> 1, X = W >> 1, R = H * .45, a = .36, th = .92, P = (x, y, z) => [round(X + R * x), round(m - R * (z * cos(a) + y * sin(a))), z * sin(a) - y * cos(a)];
+    const ring = (z, col, back) => { const r = sqrt(1 - z * z); for (let i = 0; i < 400; i++) { const f = i * PI / 200, [x, y, d] = P(r * cos(f), r * sin(f), z); if (d > 0 || (x + 99) % 3 === 0) put(x, y, d > 0 ? col : back); } };
+    for (let i = 0; i < 400; i++) put(X + R * cos(i * PI / 200), m + R * sin(i * PI / 200), c.N[1]);
+    ring(0, c.N[1], c.N[0]); { const [, y] = P(0, 0, 1), [, y2] = P(0, 0, -1); for (let y1 = y; y1 <= y2; y1 += 2) put(X, y1, c.N[0]); }
+    ring(cos(th), c.A[1], c.A[0]);
+    const [x, y] = P(sin(th) * cos(1.5 * t), sin(th) * sin(1.5 * t), cos(th)); ln(X, m, x, y, c.V[1]); ln(X, m + 1, x, y + 1, c.V[1]); box(x - 1, y - 1, 3, 3, c.V[2]); box(X - 1, m, 2, 2, c.V[2]);
+  } },
+  // Q.duo in un diagramma spazio-tempo: x in verticale, t in orizzontale. La densità rimbalza tra le pareti; la linea è ⟨x⟩(t), come nel teorema di Ehrenfest
+  evoluzione: { t0: 0, draw({ W, H, put, box, wave, c }, t) {
+    const o = round(t * 14), w = 2 * PI / 34, h = H - 4;
+    for (let x = 0; x < W; x++) for (let y = 0; y < h; y++) { const v = Q.duo((y + .5) / h, w * (x + o)) / 3.1, n = floor(v * 2.6 + bay(x + o, y) * .9); if (n > 0) put(x, y + 2, c.A[min(n, 2) - 1]); }
+    wave(0, W, x => 2 + h * Q.duoX(w * (x + o)) - .5, c.V[2]);
+    box(0, 0, W, 2, c.N[1]); box(0, H - 2, W, 2, c.N[1]);
+  } },
+  // Q.tunnel: Re[ψ(x) e^(−iEt)] alla quota E, con la barriera a V₀ = 1,36 E. Dentro decade, oltre esce con ampiezza |t| ≈ 0,36
+  tunnel: { t0: .87, draw({ W, H, box, area, ln, c }, t) {
+    const k = 2 * PI / (W * .3), q = .6 * k, a = round(W * .125), b = round(W * .5), m = H >> 1, y0 = H - 2, f = Q.tunnel(k, q, a), V = round((y0 - m) * 1.36), w = 3 * t;
+    box(b, y0 - V, a, V, c.N[0]); ln(b, y0 - V, b, y0, c.N[1]); ln(b + a - 1, y0 - V, b + a - 1, y0, c.N[1]); ln(b, y0 - V, b + a - 1, y0 - V, c.N[1]); ln(0, y0, W, y0, c.N[1]);
+    for (let x = 0; x < W; x += 3) box(x, m, 1, 1, c.N[1]);
+    area(0, W, m, x => { const [r, i] = f(x - b); return (r * cos(w) + i * sin(w)) * H * .215; });
+  } },
+  // stato coerente: |ψ|² = π^(−½) exp[−(x − x₀ cos ωt)²], va e viene senza allargarsi; i livelli sono Eₙ = ħω(n + ½), il pacchetto sta alla sua energia media x₀²/2 + ½
+  oscillatore: { t0: .5, draw({ W, H, put, area, ln, c }, t) {
+    const m = (W - 1) / 2, s = W / 8.4, u = H * .165, b = H - 2, x0 = sqrt(6), y = e => round(b - u * e), C = x0 * cos(1.7 * t);
+    for (let n = 0; n < 5; n++) { const e = n + .5, r = sqrt(2 * e) * s; ln(round(m - r), y(e), round(m + r), y(e), c.V[n === 3 ? 1 : 0]); }
+    area(0, W, y(3.5), x => { const v = exp(-(((x - m) / s - C) ** 2)); return v > .02 ? v * H * .3 : 0; });
+    for (let x = 0, p = NaN; x < W; x++) { const v = y(((x - m) / s) ** 2 / 2); ln(x, isNaN(p) ? v : p, x, v, c.N[1]); p = v; }
+  } },
+  // scatola 2D vista dall'alto: ψ ∝ sin(3πx/Lx) sin(2πy/Ly) cos(Et)
+  scatola: { t0: 0, draw({ W, H, box, tone }, t, { c }) {
+    const w = W - 6, h = H - 6;
+    box(1, 1, W - 2, H - 2, c.N[1]); box(3, 3, w, h, 0);
+    for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) tone(x + 3, y + 3, sin(3 * PI * (x + .5) / w) * sin(2 * PI * (y + .5) / h) * cos(1.6 * t));
+  } },
+  // armonica sferica: Re[Y₃²(θ,φ) e^(−iEt)] ∝ sin²θ cosθ cos(2φ − Et) sulla sfera. È autofunzione di L² e di Lz: la fase la fa girare attorno a z
+  momento: { t0: .35, draw({ W, H, put, box, tone, c }, t) {
+    const R = H * .44, X = (W - 1) / 2, m = (H - 1) / 2, a = .5, i = floor(X);
+    box(i, 0, 2, 5, c.N[1]); box(i, H - 4, 2, 4, c.N[1]);
+    for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
+      const p = (x - X) / R, q = (m - y) / R, r = p * p + q * q; if (r > 1) continue;
+      const d = sqrt(1 - r), z = q * cos(a) + d * sin(a), v = q * sin(a) - d * cos(a);
+      put(x, y, r > (1 - 1.3 / R) ** 2 ? c.N[1] : 0); if (r <= (1 - 1.3 / R) ** 2) tone(x, y, Q.y32(z, 1 - z * z) * cos(2 * atan2(v, p) - 2.4 * t));
+    }
+  } },
+  // Q.veff e Q.u31: potenziale efficace con l = 1 e funzione radiale 3p alla sua energia E₃ = −1/18, tra i punti di inversione r = 9 ± √63 a₀
+  radiale: { t0: 0, draw({ W, H, area, ln, box, c }, t) {
+    const s = 27 / W, Y = v => H * .32 - v * H * 2.5, e = round(Y(-1 / 18));
+    for (let x = 2; x < W; x += 3) box(x, round(Y(0)), 1, 1, c.N[0]);
+    ln(1, 0, 1, H, c.N[1]);
+    area(2, W, e, x => Q.u31((x - 1) * s) / 15.8 * H * .27 * cos(1.6 * t));
+    let p = NaN; for (let x = 2; x < W; x++) { const v = round(max(-2, Y(Q.veff((x - 1) * s)))); if (!isNaN(p)) ln(x, p, x, v, c.N[2]); p = v; }
+  } },
+  // idrogeno 4d nel piano xy: Re ψ₄₂₂ ∝ r²(1 − r/12a₀) e^(−r/4a₀) cos(2φ − Et). Oltre il nodo a 12 a₀ il segno si scambia; la fase fa girare la nuvola
+  atomo: { t0: .2, draw({ W, H, box, tone, c }, t) {
+    const X = (W - 1) / 2, m = (H - 1) / 2, s = 68 / H;
+    for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const p = (x - X) * s, q = (m - y) * s, v = Q.r42(hypot(p, q)) / 4.4 * cos(2 * atan2(q, p) - 1.8 * t); tone(x, y, sign(v) * abs(v) ** .62 * 1.15); }
+    box(floor(X), floor(m), 2, 2, c.N[2]);
+  } },
+  // doppia fenditura: a destra Re Σ e^(i(kr−ωt))/√r dalle due fenditure; sullo schermo l'intensità |Σ e^(ikr)/√r|²
+  fenditure: { t0: 0, draw({ W, H, box, tone, ln, put, c }, t) {
+    const b = round(W * .2), m = (H - 1) / 2, d = H * .19, k = 2 * PI / (H * .15), w = 7 * t, S = W - round(W * .17), I = y => { let a = 0, e = 0; for (const v of [-d, d]) { const r = hypot(S - b, y - m - v); a += cos(k * r) / sqrt(r); e += sin(k * r) / sqrt(r); } return (a * a + e * e) * (S - b) / 4; };
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < b; x++) tone(x, y, .62 * cos(k * (x - b) - w), 2);
+      for (let x = b + 2; x < S; x++) { let v = 0; for (const o of [-d, d]) { const r = hypot(x - b, y - m - o) + 1; v += cos(k * r - w) / sqrt(r); } tone(x, y, v * 2.3, 2); }
+      ln(S + 1, y, S + 1 + round(I(y) * (W - S - 3)), y, c.A[1]);
+      if (abs(abs(y - m) - d) > H * .045) box(b, y, 2, 1, c.N[2]);
+    }
+    ln(S, 0, S, H, c.N[1]);
+  } },
+  // Stern-Gerlach con spin ½: forza ±μ ∂B/∂z, quindi parabola nel magnete e poi retta. Due macchie sole, metà atomi ciascuna
+  spin: { t0: 43.5, draw({ W, H, box, ln, put, c }, t) {
+    const m = H >> 1, a = round(W * .2), b = round(W * .52), S = W - 5, D = H * .32, L = b - a, z = x => { const s = max(0, min(x, b) - a); return (s * s / 2 / L + max(0, x - b)) * D / (L / 2 + S - b); };
+    const h = round(H * .27);
+    for (let x = a; x <= b; x++) { box(x, 2, 1, h, c.N[0]); box(x, H - 2 - h, 1, h, c.N[0]); }
+    for (const y of [2, 1 + h, H - 2 - h, H - 3]) ln(a, y, b, y, c.N[1]); for (const x of [a, b]) { ln(x, 2, x, 1 + h, c.N[1]); ln(x, H - 2 - h, x, H - 3, c.N[1]); }
+    for (let x = 8; x < S; x += 2) for (const v of x < a ? [1] : [1, -1]) put(x, m - v * z(x), x < a ? c.N[1] : (v > 0 ? c.A : c.V)[0]);
+    box(0, m - 4, 7, 9, c.N[1]); box(6, m - 1, 2, 3, 0); box(S, 2, 2, H - 4, c.N[1]);
+    for (const v of [1, -1]) box(S - 1, m - v * z(S) - 3, 4, 7, (v > 0 ? c.A : c.V)[1]);
+    const T = 2.4, n = 3; for (let i = floor(t * n / T) - n; i <= t * n / T; i++) { const x = 8 + (t - i * T / n) / T * (S - 10); if (x < 8 || x > S - 3) continue; const v = Q.coin(i) < .5 ? 1 : -1; box(x - 1, m - v * z(x) - 1, 3, 3, x < a ? c.N[2] : (v > 0 ? c.A : c.V)[2]); }
+  } }
+};
+
+// disegno: pixel quadrati e tutti uguali, un numero intero di punti dello schermo a ogni densità (a 1,25 la griglia è di 66×40 invece che 80×48)
+const u32 = s => (0xff000000 | parseInt(s.slice(5, 7), 16) << 16 | parseInt(s.slice(3, 5), 16) << 8 | parseInt(s.slice(1, 3), 16)) >>> 0;
+const COL = Object.fromEntries(Object.entries(TONI).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([n, a]) => [n, a.map(u32)]))]));
+const LIVE = new Set();
+function scope(box) {
+  const cv = document.createElement("canvas"), f = FIG[box.dataset.icon], g = {}, S = { box, f, cv, raf: 0 }; let ctx, img, C, W = 0, H = 0;
+  const put = g.put = (x, y, v) => { x = round(x); y = round(y); if (x >= 0 && y >= 0 && x < W && y < H) C[y * W + x] = v; };
+  g.box = (x, y, w, h, v) => { x = round(x); y = round(y); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(x + i, y + j, v); };
+  g.ln = (x, y, X, Y, v) => { const n = max(abs(X - x), abs(Y - y)) || 1; for (let i = 0; i <= n; i++) put(x + (X - x) * i / n, y + (Y - y) * i / n, v); };
+  // riempimento tra l'asse e la curva (valori in pixel, positivi in su), con il bordo più scuro
+  g.area = (a, b, m, fn) => { let p = 0; for (let x = a; x < b; x++) { const v = round(fn(x)), T = v > 0 || !v && p > 0 ? g.c.A : g.c.V; if (v) g.ln(x, m - sign(v), x, m - v, T[0]); if (v || p) { const q = p * v > 0 ? p : 0; g.ln(x, m - v, x, m - (abs(q - v) > 1 ? q + sign(v - q) : v), T[1]); } p = v; } };
+  g.wave = (a, b, fn, v) => { let p = NaN; for (let x = a; x < b; x++) { const y = round(fn(x)); g.ln(x, isNaN(p) || abs(p - y) < 2 ? y : p + sign(y - p), x, y, v); p = y; } };
+  g.dots = (a, b, fn, v) => { for (let x = a; x < b; x += 2) { const y = fn(x); if (y === y) put(x, y, v); } };
+  // campo con segno, |v| ≤ 1: tre toni e retinatura di Bayer
+  g.tone = (x, y, v, n = 3) => { const k = min(n, floor(abs(v) * n + bay(x, y) * .85)); if (k > 0) put(x, y, (v > 0 ? g.c.A : g.c.V)[k - 1]); };
+  g.ket = (x, y, o) => ["1" + (o ? "0010" : "0111") + "0100", "1" + (o ? "0110" : "0101") + "0010", "1" + (o ? "0010" : "0101") + "0001", "1" + (o ? "0010" : "0101") + "0010", "1" + (o ? "0111" : "0111") + "0100"].forEach((r, j) => [...r].forEach((b, i) => +b && put(x + i, y + j, g.c.N[2])));
+  S.size = () => {
+    const d = devicePixelRatio || 1, k = max(1, round(2 * d)), w = floor(box.clientWidth * d / k + .01), h = floor(box.clientHeight * d / k + .01);
+    if (w !== W || h !== H || S.k !== k / d) { cv.width = g.W = W = w; cv.height = g.H = H = h; S.k = k / d; cv.style.width = w * S.k + "px"; cv.style.height = h * S.k + "px"; ctx = cv.getContext("2d"); img = ctx.createImageData(W || 1, H || 1); C = new Uint32Array(img.data.buffer); }
+    S.draw(f.t0);
+  };
+  S.draw = t => { if (!W) return; S.t = t; g.c = COL[document.documentElement.dataset.theme] || COL.light; C.fill(0); f.draw(g, t, g); ctx.putImageData(img, 0, 0); };
+  box.append(cv); return S;
+}
+const HOVER = matchMedia("(hover:hover)");
+function alive(a, S) {   // si muove solo finché serve: mouse sopra o focus da tastiera, effetti accesi
+  const on = () => a.isConnected && HOVER.matches && !calm() && (a.matches(":hover") || a.matches(":focus-visible"));
+  let t0 = 0, last = 0;
+  const step = now => {
+    if (!on()) { S.raf = 0; S.draw(S.f.t0); return; }
+    S.raf = requestAnimationFrame(step); if (now - last < 48) return;   // venti fotogrammi al secondo
+    last = now; t0 = t0 || now; S.draw(S.f.t0 + (now - t0) / 1000);
+  };
+  const start = () => { if (!S.raf && on()) { t0 = last = 0; S.raf = requestAnimationFrame(step); } };
+  for (const e of ["pointerenter", "focus"]) a.addEventListener(e, start);
+}
+const resize = () => { for (const S of LIVE) S.box.isConnected ? S.size() : LIVE.delete(S); };
+addEventListener("resize", resize); addEventListener("mxtheme", resize);
+(function dens() { matchMedia(`(resolution:${devicePixelRatio}dppx)`).addEventListener("change", () => { resize(); dens(); }, { once: true }); })();   // finestra spostata su uno schermo di densità diversa
+// .scope: lo schermo della scheda, 160×96 (120×72 sul telefono). data-icon è una chiave di FIG, le stesse di SIM_ICONS in server.py
+function card(s) {
+  const k = Object.hasOwn(FIG, s.icon) ? s.icon : "onda", a = h("a", { class: "card", href: s.path });
+  a.innerHTML = `<div class="scope" data-icon="${k}" aria-hidden="true"></div><h3>${esc(s.title)}</h3>${s.desc ? `<p>${esc(s.desc)}</p>` : ""}`;
+  const S = scope(a.firstChild); LIVE.add(S); alive(a, S);
   return a;
 }
 function list() {
-  const sec = h("section", { class: "ch" }), g = h("div", { class: "cards" });
-  if (current) {
-    const c = chapters.find(c => c.key === current);
-    sec.innerHTML = `<h2><span class="no">${c.no}</span><span>${esc(c.name)}</span></h2>`;
-    c.items.forEach(s => g.append(card(s)));
-  } else chapters.forEach(c => c.items.forEach(s => g.append(card(s, c))));
-  sec.append(g);
-  $("list").replaceChildren(sec);
+  $("list").replaceChildren(...chapters.filter(c => !current || c.key === current).map(c => {
+    const sec = h("section", { class: "ch", "aria-labelledby": "ch" + c.no });
+    sec.innerHTML = `<h2 id="ch${c.no}"><span class="no">${c.no}</span><span>${esc(c.name)}</span></h2>`;
+    sec.append(h("div", { class: "cards" }, ...c.items.map(card)));
+    return sec;
+  }));
+  resize();   // le figure si disegnano ora che si conosce la misura dello schermo
 }
-$("back").onclick = e => { e.preventDefault(); go("", ""); };
+$("back").onclick = e => { if (plain(e)) { e.preventDefault(); go("", ""); } };
 render(false);
 </script>
 <script src="_mx/milk-bg.js"></script>

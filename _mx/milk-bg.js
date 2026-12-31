@@ -17,7 +17,7 @@
   const ctx = cv.getContext("2d");
   /* Nel laboratorio di Mimì e Mumù (MX_PLAYGROUND) l'oggetto non è uno sfondo ma il palco: sta al centro e riempie la finestra, qualunque sia la sua misura.
      x, y: il centro; d: quanto è largo l'orbitale; k: la grandezza della mucca. Le usa anche milk-cow.js */
-  const palco = window.MX_PALCO = () => { if (HOME || !window.MX_PLAYGROUND || !window.MX_PLAYGROUND()) return null; const W = innerWidth, H = innerHeight, A = H - 64, tel = W < 700, basso = H < 500, d = min(W * (tel ? .88 : .5), A * (basso ? .84 : tel ? .62 : .74)); return { x: W / 2, y: 64 + A * (basso ? .58 : .54), d, k: cl(d / 232, 1.2, 2.8) }; };
+  const palco = window.MX_PALCO = () => { if (HOME || !window.MX_PLAYGROUND || !window.MX_PLAYGROUND()) return null; const W = innerWidth, H = innerHeight, A = H - 64, tel = W < 700, basso = H < 500, d = min(W * (tel ? .88 : .5), A * (basso ? .84 : tel ? .62 : .74)); const B = dark() && window.MX_BUCO && window.MX_BUCO(W, H), k = cl(d / 232, 1.2, 2.8); return B ? { x: B.x, y: B.y, d: B.d, k } : { x: W / 2, y: 64 + A * (basso ? .58 : .54), d, k }; };   // nel tema scuro il buco nero va dove la costellazione lascia più posto (milk-cow.js)
   let ST = null, GO = 19, SO = 17, stk = "";
   const u32 = s => (0xff000000 | parseInt(s.slice(5, 7), 16) << 16 | parseInt(s.slice(3, 5), 16) << 8 | parseInt(s.slice(1, 3), 16)) >>> 0;
   const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(b => (b + .5) / 16), bay = (x, y) => B4[(y & 3) << 2 | x & 3];
@@ -73,7 +73,12 @@
   // ---------- scuro: il buco nero
   const MW = 200, MH = 104, HIT = 3, RI = 3, RO = 7, MX = 3.1, MY = 1.62, RINGS = 26, NA = 256, B = 2.598;
   const HEAT = ["#241640", "#3d2374", "#5f3bb0", "#8a4f9e", "#c25a3c", "#ee8743", "#ffb866", "#fff0cf"].map(u32), HN = HEAT.length;
-  let hr = null, ha, hole, NOISE, STARS = [];
+  let hr = null, ha, hole, NOISE, STARS = [], cie = false;
+  // la Via Lattea del laboratorio: una fascia a retino che attraversa tutta la finestra
+  function latte() {
+    const q = (i, j) => { const v = sin(i * 127.1 + j * 311.7) * 43758.5453; return v - floor(v); }, n = (x, y) => { const i = floor(x), j = floor(y), a = sm(x - i), b = sm(y - j); return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; }, m = min(w, h), f = (x, y) => n(x, y) * .5 + n(x * 2.1 + 7, y * 2.1) * .3 + n(x * 4.3, y * 4.3 + 3) * .2, C4 = [0, 0xff2e1626, 0xff44213a, 0xff66345a, 0xff8c5a86];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (x - w * .5) / m, v = (y - h * .5) / m, a = w > h ? .5 : -1.05 + PI, d = v * cos(a) + u * sin(a) + .12 * sin(u * 2.2), e = f(u * 3 + 9, v * 3 + 5), l = exp(-d * d * 9) * (.35 + e * 1.3) - .5 * exp(-d * d * 160) * sm((e - .3) * 3), k = floor(l * 4 + bay(x, y) - .45); if (k > 0) BG[y * w + x] = C4[min(4, k)]; }
+  }
   function geodesics() {
     hr = new Float32Array(MW * MH * HIT); ha = new Float32Array(MW * MH * HIT); hole = new Uint8Array(MW * MH);
     const ce = cos(.17), se = sin(.17);
@@ -114,6 +119,8 @@
   // ---------- fondo: trasparente, con la carta a rombi (chiaro) che si dirada verso il titolo
   function ground() {
     BG.fill(0); STARS = [];
+    cie = root.classList.contains("mxcielo"); if (cie && ST && dark()) return;   // con uno sfondo delle casse il cielo è il suo: niente stelle e niente buco nero, resta solo la costellazione
+    if (ST && dark()) latte();
     if (dark()) { seed = 11; STARS = Array.from({ length: round(w * h / (HOME ? 260 : 620)) }, () => ({ x: rnd(), y: rnd(), c: u32(["#ffffff", "#ffd9b8", "#d9ccff", "#c4a8ff", "#8f7ad0", "#5d4c8f", "#5d4c8f"][floor(rnd() * 7)]), b: rnd() < .05, tw: rnd() * TAU })); return; }
     if (HOME) return;   // niente carta a rombi dietro la figura: nella home la griglia è quella dell'asse
     const d = u32("#dcd2c1");
@@ -124,14 +131,14 @@
   }
   function size() {
     const bw = HOME ? plate ? plate.clientWidth : 0 : innerWidth, bh = HOME ? plate ? plate.clientHeight - 30 : 0 : innerHeight, small = bw < 1100;
-    hidden = HOME && (bw < 90 || bh < 60); cv.hidden = hidden; ST = palco(); stk = String(!!ST); if (HOME) P = big && bw > 380 ? 4 : 3; else { P = ST ? max(3, round(ST.d / 118)) : 3; GO = ST ? ST.d / P / 4.74 : 19; SO = ST ? min(GO * 1.05, bw * .96 / P / 6.2) : 17; } if (hidden) { window.MILK_MASSES = []; return; }
+    hidden = HOME && (bw < 90 || bh < 60); cv.hidden = hidden; ST = palco(); stk = String(!!ST); if (HOME) P = big && bw > 380 ? 4 : 3; else { P = ST ? max(ST.d < 300 ? 2 : 3, round(ST.d / 118)) : 3; GO = ST ? ST.d / P / 4.74 : 19; SO = ST ? min(GO * 1.05, bw * .96 / P / 6.2) : 17; } if (hidden) { window.MILK_MASSES = []; return; }
     w = HOME ? floor(bw / P) : Math.ceil(bw / P); h = HOME ? floor(bh / P) : Math.ceil(bh / P); cv.width = w; cv.height = h; cv.style.width = w * P + "px"; cv.style.height = h * P + "px";
     if (HOME) { cx = w >> 1; cy = h >> 1; } else if (ST) { cx = round(ST.x / P); cy = round(ST.y / P); } else { cx = small ? round(w * .72) : w - 44; cy = round(h * (small ? .93 : .36)); }
     img = ctx.createImageData(w, h); C = new Uint32Array(img.data.buffer); BG = new Uint32Array(w * h); ZB = new Float32Array(w * h);
     theme = root.dataset.theme || "light"; dark() ? hr || geodesics() : ORB.length || orbitals(); ground();
     // la mucca (milk-cow.js): astronauta, sente questa massa; sulla carta, ci può salire
     const r = cv.getBoundingClientRect(), X = r.left + cx * P, Y = r.top + cy * P, Z = ST ? ST.d / 270 : 1;
-    window.MILK_MASSES = dark() && !HOME ? [{ x: X, y: Y, r: 48 * Z, m: 60000 * Z * Z }] : []; window.MILK_SPOTS = dark() || HOME ? [] : [{ x: X, y: Y, r: ST ? ST.d * .335 : 90, off: false, orb: true }];
+    window.MILK_MASSES = dark() && !HOME && !(cie && ST) ? [{ x: X, y: Y, r: 48 * Z, m: 60000 * Z * Z }] : []; window.MILK_SPOTS = dark() || HOME ? [] : [{ x: X, y: Y, r: ST ? ST.d * .335 : 90, off: false, orb: true }];
     if (HOME) scale();
     draw(performance.now(), true);
   }
@@ -143,19 +150,19 @@
     bar.lastChild.innerHTML = "<i>r</i> = " + (dark() ? "2,6 <i>r</i><sub>s</sub>" : (n > 1 ? n * n + " " : "") + "<i>a</i><sub>0</sub>");
   }
   function draw(t, all) {
-    if (hidden) return; if (still()) { t = 9000; tj = flare = -1e9; prev = state; } C.set(BG); dark() ? hole3d(t) : atom(t);
+    if (hidden) return; if (still()) { t = 9000; tj = flare = -1e9; prev = state; } C.set(BG); if (dark() && cie && ST) { ctx.clearRect(0, 0, w, h); return; } dark() ? hole3d(t) : atom(t);
     if (all || HOME) return ctx.putImageData(img, 0, 0); const X = Math.ceil(66 * GO / 19), Y = Math.ceil((ST ? 60 : 44) * GO / 19), x = max(0, cx - X), y = max(0, cy - Y); ctx.putImageData(img, 0, 0, x, y, min(w - x, 2 * X), min(h - y, 2 * Y));
   }
   let last = 0;
   const dormi = ms => setTimeout(() => requestAnimationFrame(loop), ms);   // tra un disegno e l'altro non si sveglia a ogni immagine dello schermo
-  function loop(t) { if (root.classList.contains("mxplaying") && !root.classList.contains("mxmini")) return void dormi(300); t - tj > 600 ? dormi(15) : requestAnimationFrame(loop); if (!HOME && !dark() && window.MX_GRADONI && palco()) return; if (!HOME && String(!!palco()) !== stk) size(); if (hidden || document.hidden || still() || HOME && !big && host.scrollTop > HPX || t - last < (root.classList.contains("bglite") || root.classList.contains("mxeco") ? 160 : 82) && t - tj > 600) return; last = t; draw(t); }
+  function loop(t) { if (root.classList.contains("mxplaying") && !root.classList.contains("mxmini")) return void dormi(300); t - tj > 600 ? dormi(15) : requestAnimationFrame(loop); if (!HOME && !dark() && window.MX_GRADONI && palco()) return; if (!HOME && String(!!palco()) !== stk) size(); if (hidden || document.hidden || still() || cie && ST && dark() || HOME && !big && host.scrollTop > HPX || t - last < (root.classList.contains("bglite") || root.classList.contains("mxeco") ? 160 : 82) && t - tj > 600) return; last = t; draw(t); }
   let ro = null;
   window.MX_SCENE = () => {
     const q = window.MX_STATE; if (!q) return; const s = q.n - 1, move = q.plate !== plate, t = performance.now();
     if (move) { plate = q.plate; big = q.big; prev = state = s; tj = -1e9; ro.disconnect(); if (plate) { plate.prepend(cv); plate.append(bar); ro.observe(plate); } else { cv.remove(); bar.remove(); } return size(); }
     if (s === state) return; prev = state; state = s; tj = flare = t; if (still()) prev = state; if (!hidden) scale(); if (still()) draw(t, true);
   };
-  new MutationObserver(() => { if ((root.dataset.theme || "light") !== theme) size(); else if (still()) draw(0, true); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  new MutationObserver(() => { if ((root.dataset.theme || "light") !== theme || !HOME && ST && cie !== root.classList.contains("mxcielo")) size(); else if (still()) draw(0, true); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
   HOME ? (ro = new ResizeObserver(size), MX_SCENE()) : (size(), addEventListener("resize", size));
   requestAnimationFrame(loop);
 })();

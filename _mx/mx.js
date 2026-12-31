@@ -70,10 +70,11 @@
 
   window.MX_PIX = {
     at: () => px == null ? null : [px / innerWidth, py / innerHeight],
+    calma, ferma: off,
     veil, tema,   // full: parte già coperta (arrivo su una pagina nuova)
     // cambio di schermata nella stessa pagina: copre, cambia, scopre
     // salta: il passaggio lo sta già facendo qualcun altro (lo zoom dalla stanza dei giochi)
-    swap(fn, cls, end) { if (this.salta) { fn(); if (end) end(); return; } const v = veil(this.at(), false, cls); document.body.append(v.el); v.cover(() => { try { fn(); } finally { off() ? v.open(end) : calma(420, () => v.open(end)); } }); }
+    swap(fn, cls, end, ms = 420) { if (this.salta) { fn(); if (end) end(); return; } const v = veil(this.at(), false, cls); document.body.append(v.el); v.cover(() => { try { fn(); } finally { off() ? v.open(end) : calma(ms, () => v.open(end)); } }); }
   };
 })();
 /* MILKeX — strato comune del sito delle simulazioni (pagina iniziale e ogni simulazione).
@@ -99,8 +100,8 @@
     var show = function () {
       var v = window.MX_PIX.veil(nav.at, true); document.body.appendChild(v.el);
       var gone = false, go = function () { if (gone) return; gone = true; v.open(); };
-      var wait = Math.max(60, 240 - (Date.now() - nav.t));
-      if (document.readyState === "complete") setTimeout(go, wait); else addEventListener("load", function () { setTimeout(go, wait); }, { once: true });
+      var pronta = function () { window.MX_PIX.calma(600, go); };   // si apre quando la simulazione ha finito di prepararsi
+      if (document.readyState === "complete") pronta(); else addEventListener("load", pronta, { once: true });
       setTimeout(go, 4000);
     };
     document.body ? show() : document.addEventListener("DOMContentLoaded", show, { once: true });
@@ -112,11 +113,13 @@
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank" || a.hasAttribute("download") || fx === 0) return;
     var u = new URL(a.href, location.href);
     if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search) || a.getAttribute("href").charAt(0) === "#") return;
-    // la navigazione resta quella normale del link (niente ritardi: certi browser interni, come quello delle app
-    // su iPhone, bloccano i cambi di pagina fatti dallo script); il velo copre solo il caricamento
+    // si parte a tenda chiusa, altrimenti si interrompe a metà. Nei browser interni delle app (niente «Safari/» nel nome, o «; wv»)
+    // resta la navigazione normale del link, perché alcuni bloccano i cambi di pagina fatti dallo script
+    var U = navigator.userAgent, lento = /Safari\//.test(U) && !/; wv\)/.test(U) && !window.MX_PIX.ferma();
+    if (lento) e.preventDefault();
     if (leaving) return; leaving = true;
     try { sessionStorage.setItem(KN, JSON.stringify({ t: Date.now(), at: window.MX_PIX.at() })); } catch (err) { }
-    var v = window.MX_PIX.veil(window.MX_PIX.at()); document.body.appendChild(v.el); v.cover();
+    var v = window.MX_PIX.veil(window.MX_PIX.at()); document.body.appendChild(v.el); v.cover(lento ? function () { location.href = u.href; } : null);
     setTimeout(function () { leaving = false; v.remove(); }, 6000);   // navigazione annullata: torna com'era
   });
   addEventListener("pageshow", function (e) { if (e.persisted) { var v = document.getElementById("navq"); if (v) v.remove(); leaving = false; } });
